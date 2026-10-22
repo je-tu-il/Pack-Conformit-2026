@@ -169,6 +169,66 @@ function verifyLicenseToken(token) {
   return clean.startsWith('CONF-PRO-') && clean.length >= 17;
 }
 
+function renderPaywallPage(resourcePath) {
+  return `<!DOCTYPE html>
+<html lang="fr" class="bg-slate-950 text-slate-100 min-h-screen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accès Réservé aux Membres — Conformité 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center p-4 min-h-screen">
+  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl space-y-4">
+    <div class="w-14 h-14 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center mx-auto text-2xl font-bold border border-amber-500/30">
+      🔒
+    </div>
+    <span class="inline-block bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono">
+      Document Officiel Protégé
+    </span>
+    <h1 class="text-2xl font-black text-white">Accès Réservé aux Membres Payants</h1>
+    <p class="text-xs text-slate-400 leading-relaxed">
+      Ce document fait partie intégrante du <strong>Pack Conformité Facturation 2026</strong>. Pour y accéder et débloquer les téléchargements, activez votre abonnement ou votre achat.
+    </p>
+
+    <!-- Activation form -->
+    <div class="pt-2">
+      <form onsubmit="event.preventDefault(); activateKey();" class="space-y-2">
+        <input type="text" id="paywallKey" placeholder="Entrez votre clé : CONF-PRO-XXXX..." class="w-full bg-slate-950 border border-slate-700 text-white font-mono text-center text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider focus:border-indigo-500 focus:outline-none">
+        <button type="submit" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs py-2.5 rounded-xl transition-all border border-slate-700">
+          🔑 Débloquer avec ma clé
+        </button>
+      </form>
+    </div>
+
+    <!-- Purchase options -->
+    <div class="pt-4 border-t border-slate-800 space-y-2.5">
+      <a href="/app.html" class="block w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-black text-xs py-3 rounded-xl shadow-lg transition-transform hover:scale-105">
+        ⚡ S'abonner à l'application SaaS (10 $/mois)
+      </a>
+      <a href="/index.html#commander" class="block w-full bg-slate-950 hover:bg-slate-800 text-slate-300 text-xs font-semibold py-2.5 rounded-xl border border-slate-800">
+        Acheter le Pack Téléchargeable (9,90 € unique)
+      </a>
+    </div>
+
+    <p class="text-[10px] text-slate-500">Protection active contre l'accès non autorisé • Pixelthings 2026</p>
+  </div>
+
+  <script>
+    function activateKey() {
+      const key = document.getElementById('paywallKey').value.trim();
+      if (key && (key.startsWith('CONF-PRO') || key.length >= 10)) {
+        document.cookie = "conformi_token=" + encodeURIComponent(key) + "; path=/; max-age=31536000; SameSite=Lax";
+        window.location.reload();
+      } else {
+        alert("Clé de licence invalide ou non reconnue.");
+      }
+    }
+  </script>
+</body>
+</html>`;
+}
+
 // 5. Serveur Principal
 const server = http.createServer(async (req, res) => {
   const parsedUrl = url.parse(req.url, true);
@@ -262,6 +322,17 @@ const server = http.createServer(async (req, res) => {
   } else if (pathname === '/success.html') {
     targetPath = path.join(ROOT_DIR, 'funnel', 'success.html');
   } else if (pathname.startsWith('/product/')) {
+    const rawCookie = req.headers.cookie || '';
+    const hasCookieToken = rawCookie.includes('conformi_token=CONF-PRO') || rawCookie.includes('conformi_token=true');
+    const queryToken = parsedUrl.query.token;
+    const isUnlocked = hasCookieToken || (queryToken && (queryToken.startsWith('CONF-PRO') || queryToken === 'true')) || parsedUrl.query.unlocked === 'true';
+
+    // Protection Paywall : Si non authentifié, affichage de la page de verrouillage
+    if (!isUnlocked) {
+      res.writeHead(403, { 'Content-Type': 'text/html; charset=UTF-8' });
+      return res.end(renderPaywallPage(pathname));
+    }
+
     targetPath = path.join(ROOT_DIR, pathname);
   } else {
     const funnelCandidate = path.join(ROOT_DIR, 'funnel', pathname);

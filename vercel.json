@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/funnel/index.html" },
+    { "source": "/index.html", "destination": "/funnel/index.html" },
+    { "source": "/app", "destination": "/funnel/app.html" },
+    { "source": "/app.html", "destination": "/funnel/app.html" },
+    { "source": "/audit-gratuit", "destination": "/funnel/audit-gratuit.html" },
+    { "source": "/audit-gratuit.html", "destination": "/funnel/audit-gratuit.html" },
+    { "source": "/success", "destination": "/funnel/success.html" },
+    { "source": "/success.html", "destination": "/funnel/success.html" },
+    { "source": "/product/:path*", "destination": "/product/:path*" },
+    { "source": "/api/:match*", "destination": "/api/index.js" }
+  ]
+}

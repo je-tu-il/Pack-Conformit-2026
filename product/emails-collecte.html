@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-slate-950 text-slate-100 min-h-screen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit d'Emails de Collecte SIREN & Coordonnées 2026 — Pixelthings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="p-4 md:p-10 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav -->
+  <div class="max-w-4xl mx-auto mb-8 flex items-center justify-between border-b border-slate-800 pb-4">
+    <a href="/app.html" class="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors">
+      <span>← Retour à l'application</span>
+    </a>
+    <span class="text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 px-3 py-1 rounded-full border border-indigo-500/20">
+      Pack Officiel 2026 • Module Emails
+    </span>
+  </div>
+
+  <div class="max-w-4xl mx-auto space-y-8">
+    
+    <!-- Header -->
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-1.5 text-indigo-400 text-xs font-bold uppercase tracking-wider">
+        <span>✉️</span> Kit de Communication Professionnelle
+      </div>
+      <h1 class="text-3xl md:text-4xl font-black text-white">
+        Modèles d'Emails de Collecte des Mentions 2026
+      </h1>
+      <p class="text-xs md:text-sm text-slate-400 max-w-2xl leading-relaxed">
+        Depuis le 1er septembre 2026, l'absence de SIREN client ou d'adresse de livraison expose à une amende de 15 € par facture et au rejet comptable. Utilisez ces 3 modèles prêts à l'emploi pour mettre votre fichier à jour en 48h.
+      </p>
+    </div>
+
+    <!-- Email 1 -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded font-bold uppercase">Modèle 1</span>
+          <h2 class="text-base font-bold text-white mt-1">À envoyer à vos Clients Professionnels</h2>
+          <p class="text-xs text-slate-400">Pour collecter leur SIREN et adresse de livraison avant la prochaine facture.</p>
+        </div>
+        <button onclick="copyEmail('emailText1', this)" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all shadow flex items-center gap-1.5 self-start sm:self-auto">
+          📋 Copier le modèle
+        </button>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed select-all" id="emailText1">Objet : Mise en conformité facturation électronique 2026 — Votre numéro SIREN
+
+Bonjour [Prénom ou Nom du responsable / Service comptabilité],
+
+Dans le cadre de l'entrée en vigueur de la réforme française sur la facturation électronique (Art. 242 nonies A du CGI) et pour garantir la bonne validation comptable de nos prochaines factures, nous mettons actuellement à jour notre registre de facturation.
+
+Pourriez-vous nous confirmer par retour de mail les informations suivantes :
+
+1. Numéro SIREN de votre entreprise (9 chiffres) :
+2. Raison sociale exacte :
+3. Numéro de TVA intracommunautaire (le cas échéant) :
+4. Adresse complète de livraison des biens ou exécution (si différente de votre siège social) :
+5. Adresse email dédiée à la réception des factures comptables :
+
+Cette formalité rapide nous permettra d'assurer un traitement direct et sans blocage administratif de vos factures.
+
+Nous vous remercions pour votre collaboration et restons à votre entière disposition.
+
+Bien cordialement,
+
+[Votre Prénom Nom]
+[Nom de votre Entreprise]
+[Votre Téléphone / Email]</div>
+    </div>
+
+    <!-- Email 2 -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded font-bold uppercase">Modèle 2</span>
+          <h2 class="text-base font-bold text-white mt-1">À envoyer à vos Fournisseurs (Pour vos Achats)</h2>
+          <p class="text-xs text-slate-400">Pour transmettre vos coordonnées de réception obligatoire (Orange, EDF, logiciels, etc.).</p>
+        </div>
+        <button onclick="copyEmail('emailText2', this)" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all border border-slate-700 flex items-center gap-1.5 self-start sm:self-auto">
+          📋 Copier le modèle
+        </button>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed select-all" id="emailText2">Objet : [Nom de votre Entreprise] — Coordonnées de réception de vos factures électroniques
+
+Bonjour [Nom du fournisseur ou Service client],
+
+Suite à l'obligation de réception des factures électroniques en vigueur depuis le 1er septembre 2026, nous vous transmettons les coordonnées légales à jour de notre structure pour vos prochaines émissions de factures :
+
+- Raison sociale : [Nom de votre structure]
+- Numéro SIRET : [Votre numéro à 14 chiffres]
+- Numéro SIREN : [Votre numéro à 9 chiffres]
+- Adresse de facturation : [Votre adresse complète]
+- Numéro TVA intracommunautaire : [Votre numéro FR...]
+- Email comptabilité dédié : [facturation@votredomaine.fr]
+
+Merci de bien vouloir enregistrer ces éléments dans votre fiche client afin d'éviter tout rejet de transmission de vos pièces.
+
+Restant à votre disposition,
+
+Bien cordialement,
+
+[Votre Nom]</div>
+    </div>
+
+    <!-- Email 3 -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded font-bold uppercase">Modèle 3</span>
+          <h2 class="text-base font-bold text-white mt-1">Email de Relance Courtoise</h2>
+          <p class="text-xs text-slate-400">En cas d'absence de réponse de votre client après 5 jours.</p>
+        </div>
+        <button onclick="copyEmail('emailText3', this)" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all border border-slate-700 flex items-center gap-1.5 self-start sm:self-auto">
+          📋 Copier le modèle
+        </button>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-300 whitespace-pre-wrap leading-relaxed select-all" id="emailText3">Objet : Rappel amical : Mise à jour de vos coordonnées légales de facturation
+
+Bonjour [Prénom],
+
+Je me permets de revenir vers vous concernant la mise à jour obligatoire de vos données de facturation (notamment votre numéro SIREN et l'adresse de livraison éventuelle).
+
+Afin d'éviter tout retard dans le traitement et la validation de nos prestations en cours, pourriez-vous m'adresser ces quelques chiffres en réponse directe à ce message ?
+
+Merci d'avance pour votre réactivité !
+
+Bien cordialement,
+
+[Votre Nom]</div>
+    </div>
+
+  </div>
+
+  <footer class="text-center text-xs text-slate-600 py-12">
+    Kit d'Emails 2026 &copy; Pixelthings. Tous droits réservés.
+  </footer>
+
+  <script>
+    function copyEmail(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = "✅ Copié !";
+        btn.className = "bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5";
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all shadow flex items-center gap-1.5";
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

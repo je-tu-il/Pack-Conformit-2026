@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr" class="bg-slate-950 text-slate-100 min-h-screen">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist d'Audit Express en 10 Points — Facturation 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="p-4 md:p-10 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Top Nav -->
+  <div class="max-w-4xl mx-auto mb-8 flex items-center justify-between border-b border-slate-800 pb-4">
+    <a href="/app.html" class="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors">
+      <span>← Retour à l'application</span>
+    </a>
+    <span class="text-[10px] font-mono font-bold bg-amber-500/10 text-amber-400 px-3 py-1 rounded-full border border-amber-500/20">
+      Pack Officiel 2026 • Module Audit
+    </span>
+  </div>
+
+  <div class="max-w-4xl mx-auto space-y-8">
+    
+    <!-- Header -->
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-1.5 text-amber-400 text-xs font-bold uppercase tracking-wider">
+        <span>📋</span> Outil d'Évaluation Opérationnelle
+      </div>
+      <h1 class="text-3xl md:text-4xl font-black text-white">
+        Grille d'Audit de Conformité en 10 Points
+      </h1>
+      <p class="text-xs md:text-sm text-slate-400 max-w-2xl leading-relaxed">
+        Passez en revue chacune de vos factures avant émission ou transmission à vos clients. Cochez les critères validés pour calculer votre score de conformité fiscale en temps réel.
+      </p>
+    </div>
+
+    <!-- Live Score Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Niveau de Conformité Fiscale</span>
+        <div class="text-3xl md:text-4xl font-black font-mono text-emerald-400 mt-1" id="scoreDisplay">
+          0 / 10 <span class="text-base font-normal text-slate-400">(0%)</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1" id="scoreComment">Cochez les points ci-dessous pour démarrer l'évaluation.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-white transition-colors">
+          Réinitialiser
+        </button>
+        <button onclick="checkAll()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition-all">
+          Tout cocher
+        </button>
+      </div>
+    </div>
+
+    <!-- Checklist Sections -->
+    <div class="space-y-6">
+      
+      <!-- Section A: Mentions Obligatoires -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+          <span>1️⃣</span> Mentions Légales 2026 (Art. 242 nonies A CGI)
+        </h2>
+
+        <div class="space-y-2.5">
+          
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">1. Numéro SIREN de l'acheteur</span>
+              <span class="text-[11px] text-slate-400">Présence obligatoire du SIREN (9 chiffres) de chaque client professionnel pour l'adressage automatique dans l'annuaire central.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">2. Validation algorithmique de Luhn</span>
+              <span class="text-[11px] text-slate-400">Le numéro SIREN a été validé mathématiquement (formule modulo 10) pour garantir qu'aucune faute de frappe n'invalide le traitement.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">3. Catégorie expresse de l'opération</span>
+              <span class="text-[11px] text-slate-400">Indication expresse de la catégorie fiscale : "Prestation de services (PS)", "Livraison de biens (LB)" ou "Opération mixte (LBPS)".</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">4. Adresse de livraison distincte</span>
+              <span class="text-[11px] text-slate-400">L'adresse de livraison physique des biens ou du matériel est précisée si elle diffère de l'adresse de facturation du siège.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">5. Option pour la taxe d'après les débits</span>
+              <span class="text-[11px] text-slate-400">La mention expresse est présente si vous avez exercé l'option auprès de la DGFiP pour acquitter la TVA à la facturation.</span>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Section B: Clauses Financières & Formats -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+          <span>2️⃣</span> Clauses Financières & Standard Technique
+        </h2>
+
+        <div class="space-y-2.5">
+          
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">6. Pénalités de retard légales (Art. L.441-10 Code de commerce)</span>
+              <span class="text-[11px] text-slate-400">Présence obligatoire du taux BCE majoré de 10 points et de l'indemnité forfaitaire pour frais de recouvrement de 40 €.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">7. Numérotation chronologique continue</span>
+              <span class="text-[11px] text-slate-400">Numéro séquentiel sans rupture basé sur une série continue (ex: FAC-2026-0042).</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">8. Standard Factur-X / CII (EN 16931)</span>
+              <span class="text-[11px] text-slate-400">Capacité de fournir le document hybride PDF/A-3 embarquant le fichier structuré factur-x.xml.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">9. Traçabilité et date de paiement</span>
+              <span class="text-[11px] text-slate-400">Enregistrement précis de la date d'encaissement effectif pour justifier de l'exigibilité fiscale de la TVA.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-950 cursor-pointer transition-colors">
+            <input type="checkbox" onchange="updateScore()" class="chk-box mt-1 rounded text-indigo-600 border-slate-700 focus:ring-0">
+            <div>
+              <span class="text-xs font-bold text-white block">10. Canal de réception fournisseurs déclaré</span>
+              <span class="text-[11px] text-slate-400">Une adresse email dédiée ou une plateforme partenaire configurée pour recevoir les factures de vos propres fournisseurs.</span>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer class="text-center text-xs text-slate-600 py-12">
+    Grille d'Audit 2026 &copy; Pixelthings. Tous droits réservés.
+  </footer>
+
+  <script>
+    function updateScore() {
+      const boxes = document.querySelectorAll('.chk-box');
+      let count = 0;
+      boxes.forEach(b => { if (b.checked) count++; });
+
+      const pct = Math.round((count / boxes.length) * 100);
+      const display = document.getElementById('scoreDisplay');
+      const comment = document.getElementById('scoreComment');
+
+      display.innerHTML = `${count} / ${boxes.length} <span class="text-base font-normal text-slate-400">(${pct}%)</span>`;
+
+      if (count === 10) {
+        display.className = "text-3xl md:text-4xl font-black font-mono text-emerald-400 mt-1";
+        comment.textContent = "Parfait ! Votre facture coche l'intégralité des 10 critères réglementaires 2026.";
+      } else if (count >= 7) {
+        display.className = "text-3xl md:text-4xl font-black font-mono text-amber-400 mt-1";
+        comment.textContent = "Conformité partielle. Corrigez les points manquants pour éviter tout rejet comptable.";
+      } else {
+        display.className = "text-3xl md:text-4xl font-black font-mono text-rose-500 mt-1";
+        comment.textContent = "Risque fiscal élevé. Des mentions obligatoires indispensables sont absentes.";
+      }
+    }
+
+    function checkAll() {
+      document.querySelectorAll('.chk-box').forEach(b => b.checked = true);
+      updateScore();
+    }
+
+    function resetChecklist() {
+      document.querySelectorAll('.chk-box').forEach(b => b.checked = false);
+      updateScore();
+    }
+  </script>
+</body>
+</html>
