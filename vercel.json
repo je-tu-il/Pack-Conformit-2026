@@ -10,6 +10,7 @@
     { "source": "/audit-gratuit.html", "destination": "/funnel/audit-gratuit.html" },
     { "source": "/success", "destination": "/funnel/success.html" },
     { "source": "/success.html", "destination": "/funnel/success.html" },
+    { "source": "/public/:path*", "destination": "/public/:path*" },
     { "source": "/product/:path*", "destination": "/product/:path*" },
     { "source": "/api/:match*", "destination": "/api/index.js" }
   ]

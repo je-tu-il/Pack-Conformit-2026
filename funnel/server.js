@@ -321,6 +321,8 @@ const server = http.createServer(async (req, res) => {
     targetPath = path.join(ROOT_DIR, 'funnel', 'audit-gratuit.html');
   } else if (pathname === '/success.html') {
     targetPath = path.join(ROOT_DIR, 'funnel', 'success.html');
+  } else if (pathname.startsWith('/public/')) {
+    targetPath = path.join(ROOT_DIR, pathname);
   } else if (pathname.startsWith('/product/')) {
     const rawCookie = req.headers.cookie || '';
     const hasCookieToken = rawCookie.includes('conformi_token=CONF-PRO') || rawCookie.includes('conformi_token=true');
