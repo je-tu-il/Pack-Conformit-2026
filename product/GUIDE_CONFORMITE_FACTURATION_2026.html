@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier Stratégique & Réglementaire — Facturation Électronique 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #0f172a;
+      background-color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-serif-title { font-family: 'Cinzel', serif; }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm 15mm 16mm 15mm;
+    }
+
+    @media print {
+      body {
+        background: white !important;
+        color: #0f172a !important;
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+      .no-print { display: none !important; }
+      .page-break {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .cover-page {
+        margin: -12mm -15mm -16mm -15mm !important;
+        height: 297mm !important;
+        max-height: 297mm !important;
+        padding: 30mm 20mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .page-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="p-4 md:p-10 text-slate-800">
+
+  <!-- Floating Print Bar (Hidden in Print) -->
+  <div class="no-print max-w-4xl mx-auto mb-6 bg-slate-900 text-white p-4 rounded-2xl shadow-xl flex items-center justify-between border border-slate-800">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">
+        PDF
+      </div>
+      <div>
+        <div class="font-bold text-sm">Édition Premium Whitepaper 2026 (Format A4)</div>
+        <div class="text-xs text-slate-400">Prêt pour impression ou génération PDF vectorielle haute résolution</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-600/30 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        Imprimer / Exporter en PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="page-container max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+    
+    <!-- ==================== COVER PAGE ==================== -->
+    <div class="cover-page relative bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white p-12 md:p-20 flex flex-col justify-between min-h-[920px]">
+      
+      <!-- Top Insignia -->
+      <div>
+        <div class="flex items-center justify-between border-b border-indigo-500/30 pb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg">
+              P
+            </div>
+            <div>
+              <span class="font-bold tracking-widest text-xs uppercase text-slate-300 block">Pixelthings Strategic Brief</span>
+              <span class="font-mono text-[10px] text-emerald-400">REF: DGFIP-2026-CONF</span>
+            </div>
+          </div>
+          <span class="text-[10px] font-mono tracking-wider uppercase bg-indigo-950 border border-indigo-400/30 text-indigo-300 px-3 py-1 rounded-full">
+            Diffusion Professionnelle
+          </span>
+        </div>
+
+        <div class="mt-20">
+          <div class="inline-flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-widest mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Dossier d'Expertise & Conformité Juridique
+          </div>
+          
+          <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-[1.1] text-white">
+            Facturation <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-sky-200 to-emerald-300">
+              Électronique 2026
+            </span>
+          </h1>
+
+          <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-emerald-400 my-8"></div>
+
+          <p class="text-lg md:text-xl text-slate-300 max-w-xl font-light leading-relaxed">
+            Le guide opérationnel de transition fiscale pour indépendants, dirigeants de TPE et directions financières.
+          </p>
+
+          <p class="mt-4 text-xs text-slate-400 max-w-lg leading-relaxed">
+            Mise en conformité avec l'arrêté du 15 octobre 2024, l'ordonnance n° 2021-1190 et l'article 242 nonies A de l'annexe II au Code Général des Impôts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Metadata Block -->
+      <div class="mt-20 border-t border-slate-800 pt-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs">
+        <div>
+          <span class="text-slate-500 uppercase tracking-wider block text-[10px]">Éditeur</span>
+          <span class="font-bold text-slate-200 mt-0.5 block">Pixelthings Studio</span>
+        </div>
+        <div>
+          <span class="text-slate-500 uppercase tracking-wider block text-[10px]">Date d'effet</span>
+          <span class="font-bold text-emerald-400 mt-0.5 block">1er Septembre 2026</span>
+        </div>
+        <div>
+          <span class="text-slate-500 uppercase tracking-wider block text-[10px]">Standard technique</span>
+          <span class="font-bold text-slate-200 mt-0.5 block">Factur-X / EN 16931</span>
+        </div>
+        <div>
+          <span class="text-slate-500 uppercase tracking-wider block text-[10px]">Classification</span>
+          <span class="font-bold text-indigo-300 mt-0.5 block">Conformité Légale</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== PAGE BREAK ==================== -->
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 1 : SYNTHÈSE EXÉCUTIVE & CALENDRIER ==================== -->
+    <div class="p-8 md:p-14 space-y-10">
+      
+      <!-- Header Page 2 -->
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">Chapitre 1 — Cadre Légal & Calendrier d'Application</span>
+        <span class="text-xs font-mono text-slate-400">Pack Conformité 2026</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">1. Synthèse Exécutive : Ce qui a changé</h2>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+          La dématérialisation fiscale obligatoire des transactions interentreprises (B2B) et la transmission électronique des données de transaction (B2C et export) constituent la transformation comptable la plus significative de la décennie en France.
+        </p>
+      </div>
+
+      <!-- Chronologie visuelle -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-6">
+        <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+          <span class="w-2.5 h-2.5 bg-indigo-600 rounded-full"></span>
+          Chronologie d'Obligation Fiscale
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div class="bg-white p-5 rounded-xl border-2 border-emerald-500/50 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">EN VIGUEUR</span>
+              <span class="text-xs text-slate-500 font-semibold">1er Septembre 2026</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base">Obligation de Réception (100% des pros)</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Toute personne assujettie à la TVA en France (indépendants, freelances en franchise en base, micro-entreprises, PME, grands comptes) doit obligatoirement pouvoir recevoir des factures électroniques conformes émises par ses fournisseurs via une plateforme partenaire ou opérateur.
+            </p>
+            <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] font-medium text-slate-500">
+              Émission obligatoire simultanée pour : <strong>Grandes Entreprises (GE) & ETI</strong>.
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">PHASE 2</span>
+              <span class="text-xs text-slate-500 font-semibold">1er Septembre 2027</span>
+            </div>
+            <h4 class="font-extrabold text-slate-900 text-base">Généralisation de l'Émission (PME & TPE)</h4>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Obligation d'émission électronique étendue à l'ensemble des Petites et Moyennes Entreprises (PME) et micro-entreprises.
+            </p>
+            <div class="mt-3 pt-3 border-t border-slate-100 text-[11px] font-bold text-amber-700 bg-amber-50/50 p-2 rounded">
+              ⚠️ Attention : Même avant 2027, vos clients ETI exigent déjà les 4 mentions obligatoires sous peine de blocage comptable de vos factures !
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Décision du 15 Octobre 2024 -->
+      <div class="bg-indigo-950 text-white rounded-2xl p-6 md:p-8 space-y-3">
+        <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          <span>🏛️</span> Évolution Structurelle Majeure
+        </div>
+        <h3 class="text-lg md:text-xl font-black">L'Abandon du Portail Public de Facturation (PPF) en saisie directe</h3>
+        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+          Le 15 octobre 2024, le Ministère de l'Économie et des Finances a officiellement arrêté que le Portail Public (PPF) <strong>ne mettrait pas à disposition de portail de saisie manuelle gratuit</strong> pour créer ou valider des factures.
+        </p>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Le PPF conserve exclusivement son rôle d'<strong>annuaire central des entreprises</strong> et de <strong>concentrateur fiscal</strong> vers la DGFiP. Les entreprises doivent donc impérativement s'équiper d'un logiciel de gestion, d'un opérateur de dématérialisation (OD) ou de modèles de facturation générant nativement les formats normés.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ==================== PAGE BREAK ==================== -->
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 2 : LES 4 MENTIONS OBLIGATOIRES ==================== -->
+    <div class="p-8 md:p-14 space-y-10">
+      
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">Chapitre 2 — Mentions Légales & Article 242 nonies A CGI</span>
+        <span class="text-xs font-mono text-slate-400">Pack Conformité 2026</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">2. Les 4 Nouvelles Mentions Obligatoires</h2>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+          L'article 242 nonies A de l'annexe II au Code Général des Impôts impose expressément l'ajout de 4 mentions sur chaque facture émise en France. Leur absence engage la responsabilité fiscale de l'émetteur.
+        </p>
+      </div>
+
+      <!-- Les 4 Cartes Détaillées -->
+      <div class="space-y-4">
+        
+        <!-- Mention 1 -->
+        <div class="border border-slate-200 rounded-xl p-5 bg-white hover:border-indigo-300 transition-colors">
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+              01
+            </div>
+            <div class="w-full">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-slate-900 text-sm">Numéro SIREN du Client Professionnel (Acheteur)</h4>
+                <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-bold">Art. 242 nonies A - 1°</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Le numéro SIREN à 9 chiffres de l'acheteur professionnel doit être lisible sur la facture. Il permet l'interrogation automatique de l'annuaire central pour le routage des flux.
+              </p>
+              <div class="mt-2.5 bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] font-mono text-slate-700 flex items-center justify-between">
+                <span>Contrôle requis : <strong>Formule de Luhn</strong> (Clé modulo 10)</span>
+                <span class="text-emerald-700 font-bold">Inclus dans notre générateur</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mention 2 -->
+        <div class="border border-slate-200 rounded-xl p-5 bg-white hover:border-indigo-300 transition-colors">
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+              02
+            </div>
+            <div class="w-full">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-slate-900 text-sm">Adresse de Livraison des Biens</h4>
+                <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-bold">Art. 242 nonies A - 2°</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Obligatoire dès lors que le lieu effectif de réception ou de livraison matérielle diffère de l'adresse du siège social ou de facturation du client. Si elle est identique, il est recommandé de faire figurer la mention expresse : <em>"Adresse de livraison identique à l'adresse de facturation"</em>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mention 3 -->
+        <div class="border border-slate-200 rounded-xl p-5 bg-white hover:border-indigo-300 transition-colors">
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+              03
+            </div>
+            <div class="w-full">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-slate-900 text-sm">Catégorie de l'Opération Réalisée</h4>
+                <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-bold">Art. 242 nonies A - 3°</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Cette mention est déterminante car elle fixe la date d'exigibilité fiscale de la TVA (à l'encaissement pour les prestations, à la livraison pour les biens). Vous devez obligatoirement indiquer l'une des mentions suivantes :
+              </p>
+              <div class="mt-2 grid grid-cols-3 gap-2 text-center text-[11px] font-mono font-bold">
+                <div class="bg-slate-100 text-slate-800 p-1.5 rounded border border-slate-200">Livraison de biens (LB)</div>
+                <div class="bg-indigo-50 text-indigo-800 p-1.5 rounded border border-indigo-200">Prestation de services (PS)</div>
+                <div class="bg-slate-100 text-slate-800 p-1.5 rounded border border-slate-200">Mixte (LBPS)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mention 4 -->
+        <div class="border border-slate-200 rounded-xl p-5 bg-white hover:border-indigo-300 transition-colors">
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+              04
+            </div>
+            <div class="w-full">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-slate-900 text-sm">Option pour le Paiement de la Taxe d'après les Débits</h4>
+                <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-bold">Art. 242 nonies A - 4°</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Cette mention est obligatoire si le prestataire de services a exercé cette option fiscale auprès des impôts. Elle autorise le client à déduire immédiatement la TVA sans attendre le règlement effectif.
+              </p>
+              <div class="mt-2 bg-slate-50 border border-slate-200 p-2 rounded text-[11px] text-slate-600">
+                Libellé officiel type : <em>"Option pour le paiement de la taxe d'après les débits"</em>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== PAGE BREAK ==================== -->
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 3 : STANDARD FACTUR-X & SANCTIONS ==================== -->
+    <div class="p-8 md:p-14 space-y-10">
+      
+      <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-700">Chapitre 3 — Standard Factur-X, Sanctions & Actions</span>
+        <span class="text-xs font-mono text-slate-400">Pack Conformité 2026</span>
+      </div>
+
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">3. Le Standard Hybride Factur-X (EN 16931)</h2>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+          Factur-X est le standard franco-allemand de référence. Il combine le meilleur des deux mondes : la lisibilité humaine et l'automatisation informatique.
+        </p>
+      </div>
+
+      <!-- Factur-X visual explainer -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Pour l'Humain</div>
+          <h4 class="font-bold text-slate-900 text-sm">Fichier PDF/A-3 Visuel</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Un document élégant, imprimable et archivable pendant 10 ans sans dégradation ni modification visuelle. Lisible sur tout ordinateur ou smartphone.
+          </p>
+        </div>
+        <div class="bg-indigo-50/70 p-5 rounded-xl border border-indigo-200">
+          <div class="text-xs font-bold text-indigo-700 uppercase tracking-wider mb-1">Pour les Serveurs</div>
+          <h4 class="font-bold text-indigo-950 text-sm">Fichier XML CII Embarqué</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            Le fichier <code class="bg-white px-1 py-0.5 rounded font-mono text-[11px] text-indigo-800">factur-x.xml</code> est intégré directement dans les pièces jointes du PDF. Il est lu instantanément par les ERP et plateformes agréées.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tableau des Pénalités Légales -->
+      <div>
+        <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3">Grille Officielle des Sanctions Fiscaux (CGI)</h3>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900 text-white font-bold uppercase text-[10px]">
+              <tr>
+                <th class="p-3">Nature de l'infraction</th>
+                <th class="p-3">Sanction unitaire</th>
+                <th class="p-3">Plafond annuel</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="bg-white">
+                <td class="p-3 font-medium">Facture B2B émise hors format électronique légal</td>
+                <td class="p-3 font-mono font-bold text-rose-600">15 € par facture</td>
+                <td class="p-3 font-mono font-bold text-slate-900">15 000 € / an</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-medium">Omission de déclaration e-reporting (ventes B2C / export)</td>
+                <td class="p-3 font-mono font-bold text-rose-600">250 € par omission</td>
+                <td class="p-3 font-mono font-bold text-slate-900">15 000 € / an</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-medium">Mention légale obligatoire absente ou erronée</td>
+                <td class="p-3 font-mono font-bold text-amber-600">15 € par mention</td>
+                <td class="p-3 font-mono font-bold text-slate-900">Selon barème légal</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-medium">Risque commercial : Rejet par le service comptable du client</td>
+                <td class="p-3 font-bold text-rose-700" colspan="2">Blocage intégral du règlement du virement bancaire</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Plan d'Action Final -->
+      <div class="bg-gradient-to-br from-indigo-50 to-slate-100 border border-indigo-200 rounded-2xl p-6 space-y-3">
+        <h3 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+          <span>🎯</span> Plan d'Action Immédiat en 3 Étapes
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <span class="font-bold text-indigo-700 block">1. Auditer son modèle</span>
+            <span class="text-slate-600 text-[11px] mt-1 block">Remplacer vos anciens devis/factures par notre modèle conforme 2026.</span>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <span class="font-bold text-indigo-700 block">2. Notifier ses clients</span>
+            <span class="text-slate-600 text-[11px] mt-1 block">Envoyer l'email de collecte type pour récupérer les 9 chiffres de SIREN.</span>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <span class="font-bold text-indigo-700 block">3. Sécuriser la réception</span>
+            <span class="text-slate-600 text-[11px] mt-1 block">Déclarer votre adresse de réception auprès de vos fournisseurs réguliers.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature & Certification Footer -->
+      <div class="border-t border-slate-200 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">✓</div>
+          <div>
+            <div class="font-bold text-slate-800">Certifié conforme par Pixelthings</div>
+            <div class="text-[10px] text-slate-400">Révision technique 2026.10 • Valable pour l'exercice 2026/2027</div>
+          </div>
+        </div>
+        <div class="text-right text-[10px] font-mono text-slate-400">
+          Document d'ingénierie et d'assistance fiscale — Tous droits réservés.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

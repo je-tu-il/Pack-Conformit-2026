@@ -1,0 +1,15 @@
+{
+  "name": "moneytrain-facturation-2026",
+  "version": "1.0.0",
+  "description": "Tunnel de vente et produit digital pour la conformité facturation 2026",
+  "main": "funnel/server.js",
+  "scripts": {
+    "start": "node funnel/server.js",
+    "dev": "node --watch funnel/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "stripe": "^17.7.0"
+  }
+}
