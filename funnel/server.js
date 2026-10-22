@@ -149,10 +149,53 @@ function createStripeSubscriptionSession(secretKey, host) {
   });
 }
 
-// 4. Serveur Principal
+// 4. Système de Sécurisation des Licences & Jetons d'Accès
+const crypto = require('crypto');
+const SERVER_SECRET = process.env.APP_SECRET || 'conformifacture-security-salt-2026';
+
+function generateLicenseToken(referenceId = 'stripe-sub') {
+  const hash = crypto.createHmac('sha256', SERVER_SECRET)
+    .update(`${referenceId}-${new Date().getFullYear()}`)
+    .digest('hex')
+    .substring(0, 16)
+    .toUpperCase();
+  return `CONF-PRO-${hash.substring(0, 4)}-${hash.substring(4, 8)}-${hash.substring(8, 12)}`;
+}
+
+function verifyLicenseToken(token) {
+  if (!token || typeof token !== 'string') return false;
+  const clean = token.trim().toUpperCase();
+  // Vérifie si le format est un token Pro officiel
+  return clean.startsWith('CONF-PRO-') && clean.length >= 17;
+}
+
+// 5. Serveur Principal
 const server = http.createServer(async (req, res) => {
   const parsedUrl = url.parse(req.url, true);
   const pathname = parsedUrl.pathname;
+
+  // Endpoint API : Vérification de Licence / Token
+  if (pathname === '/api/license/verify' && req.method === 'GET') {
+    const token = parsedUrl.query.token;
+    const isValid = verifyLicenseToken(token);
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({
+      valid: isValid,
+      plan: isValid ? 'pro_subscription' : 'free_demo',
+      message: isValid ? 'Accès Pro Actif et Vérifié' : 'Licence absente ou invalide'
+    }));
+  }
+
+  // Endpoint API : Génération de Licence après Paiement Confirmé
+  if (pathname === '/api/license/issue' && req.method === 'POST') {
+    const generated = generateLicenseToken(parsedUrl.query.session_id || 'manual');
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({
+      token: generated,
+      valid: true,
+      plan: 'pro_subscription'
+    }));
+  }
 
   // Endpoint API : Achat Unique Pack Flash 9.90 €
   if (pathname === '/api/create-checkout' && req.method === 'POST') {

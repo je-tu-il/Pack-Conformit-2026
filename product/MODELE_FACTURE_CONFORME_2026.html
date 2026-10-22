@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Facture Officielle Conforme Réforme 2026 — Pixelthings</title>
+  <title>Facture Officielle Conforme Réforme 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
+      color: #0f172a;
     }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    
+    .font-mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum' 1; }
+
     @page {
       size: A4 portrait;
       margin: 10mm 12mm 12mm 12mm;
@@ -25,176 +26,227 @@
       body {
         background: white !important;
         padding: 0 !important;
-        font-size: 9pt;
+        margin: 0 !important;
+        font-size: 8.5pt !important;
+        line-height: 1.35 !important;
       }
       .invoice-sheet {
         box-shadow: none !important;
         border: none !important;
         padding: 0 !important;
+        margin: 0 !important;
         width: 100% !important;
         max-width: 100% !important;
       }
-      input, select {
+      input, select, textarea {
         border: none !important;
         background: transparent !important;
         padding: 0 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        color: #0f172a !important;
+        font-weight: inherit !important;
+      }
+      .watermark-demo {
+        display: none !important;
+      }
+      .page-break-inside-avoid {
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased p-4 md:p-8 font-sans">
-  
-  <!-- Premium Toolbar (Hidden in Print) -->
-  <div class="no-print max-w-4xl mx-auto mb-6 bg-slate-950 text-white p-4 md:p-5 rounded-2xl shadow-2xl flex flex-wrap items-center justify-between gap-4 border border-slate-800">
+<body class="bg-slate-100 min-h-screen p-4 md:p-8">
+
+  <!-- Control Toolbar (Hidden in Print) -->
+  <div class="no-print max-w-4xl mx-auto mb-6 bg-slate-950 text-white p-4 rounded-2xl shadow-2xl flex flex-wrap items-center justify-between gap-4 border border-slate-800">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-base shadow-lg shadow-indigo-500/20">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-base shadow-md">
         ⚡
       </div>
       <div>
-        <h1 class="font-extrabold text-sm md:text-base flex items-center gap-2">
-          Générateur de Facture Conforme Réforme 2026
-          <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/30">Art. 242 nonies A CGI</span>
-        </h1>
-        <p class="text-xs text-slate-400">Calcul automatique TVA • Contrôle Luhn SIREN • Mentions légales BCE + 40 €</p>
+        <div class="flex items-center gap-2">
+          <h1 class="font-extrabold text-sm md:text-base text-white">Facture Conforme Réforme 2026</h1>
+          <span id="accessPill" class="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            🔒 Aperçu Démo Verrouillé
+          </span>
+        </div>
+        <p class="text-xs text-slate-400">Norme Factur-X / EN 16931 • 4 mentions Art. 242 nonies A CGI</p>
       </div>
     </div>
-    <div class="flex items-center gap-2">
-      <button onclick="addLineItem()" class="bg-slate-800 hover:bg-slate-700 text-xs px-3.5 py-2.5 rounded-xl font-semibold transition-colors flex items-center gap-1.5 border border-slate-700">
+
+    <div class="flex items-center gap-2.5">
+      <!-- Unlocked actions -->
+      <button id="addBtn" onclick="addRow()" class="hidden bg-slate-800 hover:bg-slate-700 text-xs px-3.5 py-2.5 rounded-xl font-semibold transition-colors border border-slate-700 flex items-center gap-1.5">
         + Ajouter une ligne
       </button>
-      <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2">
+      <button id="saveProfileBtn" onclick="saveCurrentAsProfile()" class="hidden bg-slate-800 hover:bg-slate-700 text-xs px-3.5 py-2.5 rounded-xl font-semibold transition-colors border border-slate-700 flex items-center gap-1.5">
+        💾 Mémoriser mon profil
+      </button>
+      <button onclick="handlePrintOrUnlock()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2.5 rounded-xl font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-        Exporter en PDF / Imprimer
+        <span id="printBtnLabel">Imprimer / Exporter en PDF</span>
       </button>
     </div>
   </div>
 
-  <!-- Invoice Sheet -->
-  <div class="invoice-sheet max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-200 p-8 md:p-14 relative overflow-hidden">
+  <!-- Locked Banner Notice (Visible only in demo mode) -->
+  <div id="demoNoticeBanner" class="no-print max-w-4xl mx-auto mb-4 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-slate-900 border border-amber-500/30 p-3.5 rounded-xl flex items-center justify-between text-xs text-amber-200">
+    <div class="flex items-center gap-2">
+      <span class="text-base">🔒</span>
+      <span><strong>Mode Spécimen :</strong> La personnalisation de la facture et l'impression sans filigrane sont réservées aux membres payants.</span>
+    </div>
+    <a href="/app.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition-transform hover:scale-105 shrink-0 ml-3">
+      Débloquer l'accès (10 $/mois ou 9,90 €)
+    </a>
+  </div>
+
+  <!-- Invoice Sheet (Paper Container) -->
+  <div class="invoice-sheet max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-8 md:p-14 relative overflow-hidden">
     
-    <!-- Top Decorative Line -->
-    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-400"></div>
-
-    <!-- Header Block -->
-    <div class="flex flex-col md:flex-row justify-between items-start gap-8 border-b border-slate-200 pb-8">
-      <div>
-        <div class="flex items-center gap-3 mb-2">
-          <div class="w-9 h-9 rounded-xl bg-slate-950 text-white font-black flex items-center justify-center text-sm shadow">
-            P
-          </div>
-          <input type="text" value="PIXELTHINGS" class="font-black text-2xl tracking-tight text-slate-900 border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none">
-        </div>
-        <div class="text-xs text-slate-500 space-y-0.5 leading-relaxed">
-          <input type="text" value="Micro-Entreprise / Solutions Numériques & Conseil" class="w-full text-xs text-slate-600 focus:outline-none"><br>
-          <span>SIRET Émetteur : </span><input type="text" value="912 345 678 00012" class="font-mono font-bold text-slate-700 focus:outline-none"><br>
-          <span>Numéro TVA : </span><input type="text" value="FR 12 912345678" class="font-mono text-slate-600 focus:outline-none"><br>
-          <span>Email : </span><input type="text" value="contact@pixelthings.fr" class="text-slate-600 focus:outline-none"><br>
-          <span>Siège : </span><input type="text" value="12 Rue de l'Innovation, 75001 Paris" class="text-slate-600 focus:outline-none">
-        </div>
-      </div>
-
-      <div class="text-right">
-        <h2 class="text-3xl md:text-4xl font-black text-slate-950 tracking-tight">FACTURE</h2>
-        <div class="mt-2 text-xs space-y-1">
-          <div>Numéro : <input type="text" value="FAC-2026-0108" class="text-right font-mono font-bold text-slate-900 focus:outline-none border-b border-dashed border-slate-300"></div>
-          <div>Date d'émission : <input type="date" value="2026-10-22" class="text-right font-mono text-slate-700 focus:outline-none"></div>
-          <div>Date d'échéance : <input type="date" value="2026-11-21" class="text-right font-mono text-slate-700 focus:outline-none"></div>
-        </div>
-        <div class="mt-4 inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          Conforme Réforme 2026
-        </div>
+    <!-- Diagonal Watermark for Free Demo (Hidden when unlocked & in clean print) -->
+    <div id="demoWatermark" class="no-print pointer-events-none absolute inset-0 flex items-center justify-center opacity-10 select-none z-10">
+      <div class="text-slate-900 font-black text-6xl md:text-8xl -rotate-45 tracking-widest text-center uppercase">
+        SPÉCIMEN<br><span class="text-4xl md:text-6xl font-extrabold">DÉMO NON CONFORME</span>
       </div>
     </div>
 
-    <!-- Client & Mandatory Mentions 2026 Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+    <!-- Top Accent Bar -->
+    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-slate-900 via-indigo-900 to-emerald-600"></div>
+
+    <!-- Header Block -->
+    <div class="flex flex-col sm:flex-row justify-between items-start gap-6 border-b border-slate-200 pb-6">
       
-      <!-- Facturation Client -->
-      <div class="bg-slate-50/70 p-5 rounded-2xl border border-slate-200">
-        <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Destinataire (Client Professionnel)</div>
-        <input type="text" value="SAS TECH INNOVATION" class="font-bold text-slate-900 text-base w-full bg-transparent focus:outline-none border-b border-transparent hover:border-slate-300"><br>
-        <input type="text" value="À l'attention de la Direction Financière" class="text-xs text-slate-600 w-full bg-transparent focus:outline-none"><br>
-        <input type="text" value="45 Boulevard Haussmann, 75009 Paris" class="text-xs text-slate-600 w-full bg-transparent focus:outline-none"><br>
-        
-        <!-- Mention 1 : SIREN -->
-        <div class="mt-3 pt-3 border-t border-slate-200">
-          <label class="text-[11px] font-bold text-indigo-900 flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
-            SIREN Client (Obligatoire 2026) :
-          </label>
-          <div class="flex items-center gap-2 mt-1">
-            <input type="text" id="clientSiren" value="842105942" maxlength="9" oninput="validateSiren()" class="font-mono text-xs font-bold text-slate-900 bg-white px-2.5 py-1 border border-slate-300 rounded-lg w-36 focus:outline-none focus:border-indigo-500">
-            <span id="sirenBadge" class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">✓ SIREN Valide (Luhn)</span>
+      <!-- Seller Identity -->
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-black flex items-center justify-center text-sm shadow">
+            <span id="logoInitial">V</span>
           </div>
+          <input type="text" id="sellerName" value="VOTRE ENTREPRISE / NOM COMMERCIAL" class="font-extrabold text-xl tracking-tight text-slate-950 border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:outline-none w-full max-w-sm">
+        </div>
+        <div class="text-xs text-slate-600 space-y-0.5 leading-relaxed">
+          <input type="text" id="sellerLegal" value="Forme juridique • Capital social ou Micro-entreprise" class="w-full text-xs text-slate-500 focus:outline-none"><br>
+          <div class="flex items-center gap-1">
+            <span class="text-slate-400">SIRET :</span>
+            <input type="text" id="sellerSiret" value="000 000 000 00000" class="font-mono text-xs font-semibold text-slate-800 focus:outline-none">
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-slate-400">N° TVA :</span>
+            <input type="text" id="sellerTva" value="FR 00 000000000" class="font-mono text-xs text-slate-700 focus:outline-none">
+          </div>
+          <input type="text" id="sellerAddress" value="123 Rue de l'Exemple, 75001 Paris" class="w-full text-xs text-slate-600 focus:outline-none"><br>
+          <input type="text" id="sellerContact" value="contact@votredomaine.fr • www.votredomaine.fr" class="w-full text-xs text-slate-500 focus:outline-none">
         </div>
       </div>
 
-      <!-- Mentions Spécifiques 2026 -->
-      <div class="bg-indigo-50/40 p-5 rounded-2xl border border-indigo-100 space-y-3">
+      <!-- Invoice Reference & Dates -->
+      <div class="text-left sm:text-right w-full sm:w-auto">
+        <div class="inline-flex items-center gap-2 bg-slate-950 text-white text-xs font-mono font-bold px-3 py-1 rounded-lg uppercase tracking-wider mb-2">
+          <span>FACTURE</span>
+          <span class="text-slate-500">|</span>
+          <input type="text" id="invoiceNumber" value="FAC-2026-001" class="font-mono text-emerald-400 text-right focus:outline-none bg-transparent w-28">
+        </div>
+        <div class="mt-2 text-xs space-y-1 text-slate-600">
+          <div>Date d'émission : <input type="date" id="invoiceDate" value="2026-10-22" class="font-mono text-slate-900 text-right focus:outline-none"></div>
+          <div>Date d'échéance : <input type="date" id="dueDate" value="2026-11-21" class="font-mono text-slate-900 text-right focus:outline-none"></div>
+        </div>
+        <div class="mt-3 inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Norme Factur-X / CII
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Client & Mandatory Mentions 2026 (Side by Side Grid) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+      
+      <!-- Buyer Information -->
+      <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200 space-y-1">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Destinataire (Acheteur)</div>
+        <input type="text" id="buyerName" value="NOM DE L'ENTREPRISE CLIENTE" class="font-bold text-slate-900 text-sm w-full bg-transparent focus:outline-none border-b border-transparent hover:border-slate-300"><br>
+        <input type="text" id="buyerContact" value="À l'attention du Service Comptabilité" class="text-xs text-slate-600 w-full bg-transparent focus:outline-none"><br>
+        <input type="text" id="buyerAddress" value="45 Avenue des Entreprises, 69002 Lyon" class="text-xs text-slate-600 w-full bg-transparent focus:outline-none"><br>
+        
+        <!-- Mandatory Mention 1: Buyer SIREN with Luhn verification -->
+        <div class="mt-2 pt-2 border-t border-slate-200/80">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold text-slate-800 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+              SIREN Client (Art. 242 nonies A - 1°) :
+            </label>
+            <span id="sirenBadge" class="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded">✓ Luhn Valide</span>
+          </div>
+          <input type="text" id="buyerSiren" value="842105942" maxlength="9" oninput="validateLuhnInline()" class="font-mono text-xs font-bold text-slate-900 bg-white border border-slate-300 rounded px-2 py-0.5 mt-1 w-32 focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Specific 2026 Mentions (Art. 242 nonies A CGI) -->
+      <div class="bg-indigo-50/30 p-4 rounded-xl border border-indigo-100 space-y-2.5">
         <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-900">
           Mentions Légales 2026 (Art. 242 nonies A CGI)
         </div>
 
-        <!-- Mention 2 : Catégorie d'opération -->
+        <!-- Mandatory Mention 2: Category -->
         <div>
-          <label class="text-[11px] font-semibold text-slate-700 block">Catégorie de l'opération :</label>
-          <select id="opCategory" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 mt-1 w-full focus:outline-none focus:border-indigo-500">
+          <label class="text-[10px] font-bold text-slate-700 block">Catégorie de l'opération :</label>
+          <select id="opCategory" class="text-xs font-semibold bg-white border border-slate-300 rounded px-2 py-1 mt-0.5 w-full focus:outline-none">
             <option value="PS">Prestation de services (PS)</option>
             <option value="LB">Livraison de biens (LB)</option>
             <option value="LBPS">Opération mixte (LBPS) - Biens et Services</option>
           </select>
         </div>
 
-        <!-- Mention 3 : Adresse de livraison distincte -->
+        <!-- Mandatory Mention 3: Delivery Address -->
         <div>
-          <label class="text-[11px] font-semibold text-slate-700 block">Adresse de livraison des biens :</label>
-          <input type="text" value="Identique à l'adresse de facturation" class="text-xs bg-white border border-slate-300 rounded-lg px-2.5 py-1 mt-1 w-full focus:outline-none">
+          <label class="text-[10px] font-bold text-slate-700 block">Adresse de livraison :</label>
+          <input type="text" id="deliveryAddress" value="Identique à l'adresse de facturation" class="text-xs bg-white border border-slate-300 rounded px-2 py-1 mt-0.5 w-full focus:outline-none">
         </div>
 
-        <!-- Mention 4 : Option débits -->
-        <div class="flex items-center gap-2 pt-1">
+        <!-- Mandatory Mention 4: Debit option -->
+        <div class="flex items-center gap-2 pt-0.5">
           <input type="checkbox" id="debitOption" class="rounded text-indigo-600 focus:ring-0">
-          <label for="debitOption" class="text-xs text-slate-700 font-medium">Option pour le paiement de la taxe d'après les débits</label>
+          <label for="debitOption" class="text-[11px] text-slate-700 font-medium">Option pour le paiement de la taxe d'après les débits</label>
         </div>
       </div>
 
     </div>
 
     <!-- Line Items Table -->
-    <div class="my-6 overflow-x-auto">
+    <div class="my-5 overflow-x-auto">
       <table class="w-full text-left text-xs" id="itemsTable">
         <thead>
           <tr class="border-b-2 border-slate-900 text-slate-700 uppercase font-bold text-[10px] tracking-wider">
-            <th class="py-3 px-2">Désignation de la prestation / Fourniture</th>
-            <th class="py-3 px-2 text-center w-20">Qté</th>
-            <th class="py-3 px-2 text-right w-28">Prix Unit. HT</th>
-            <th class="py-3 px-2 text-center w-20">Taux TVA</th>
-            <th class="py-3 px-2 text-right w-28">Total HT</th>
-            <th class="py-3 px-2 text-center w-10 no-print"></th>
+            <th class="py-2.5 px-2">Désignation de la prestation / Fourniture</th>
+            <th class="py-2.5 px-2 text-center w-16">Qté</th>
+            <th class="py-2.5 px-2 text-right w-24">Prix Unit. HT</th>
+            <th class="py-2.5 px-2 text-center w-16">TVA</th>
+            <th class="py-2.5 px-2 text-right w-24">Total HT</th>
+            <th class="py-2.5 px-2 text-center w-8 no-print"></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100" id="itemsBody">
           <tr class="item-row">
-            <td class="py-3 px-2">
-              <input type="text" value="Mise en conformité facturation électronique 2026 & Intégration Factur-X" class="w-full font-semibold text-slate-900 focus:outline-none">
+            <td class="py-2 px-2">
+              <input type="text" value="Prestation de conseil et diagnostic technique 2026" class="w-full font-medium text-slate-900 focus:outline-none">
             </td>
-            <td class="py-3 px-2 text-center">
-              <input type="number" value="1" min="1" oninput="calculateTotal()" class="w-16 text-center border rounded py-1 qty-input focus:outline-none font-mono">
+            <td class="py-2 px-2 text-center">
+              <input type="number" value="1" min="1" oninput="calcTotals()" class="w-12 text-center border rounded py-0.5 qty-val focus:outline-none font-mono">
             </td>
-            <td class="py-3 px-2 text-right">
-              <input type="number" value="450.00" step="0.01" oninput="calculateTotal()" class="w-24 text-right border rounded py-1 px-1 price-input focus:outline-none font-mono font-medium"> €
+            <td class="py-2 px-2 text-right">
+              <input type="number" value="500.00" step="0.01" oninput="calcTotals()" class="w-20 text-right border rounded py-0.5 px-1 price-val focus:outline-none font-mono"> €
             </td>
-            <td class="py-3 px-2 text-center">
-              <select onchange="calculateTotal()" class="tva-select border rounded py-1 px-1 focus:outline-none font-mono text-xs">
+            <td class="py-2 px-2 text-center">
+              <select onchange="calcTotals()" class="tva-val border rounded py-0.5 px-1 focus:outline-none font-mono text-xs">
                 <option value="0.20">20%</option>
                 <option value="0.10">10%</option>
-                <option value="0.055">5.5%</option>
                 <option value="0.00">0%</option>
               </select>
             </td>
-            <td class="py-3 px-2 text-right font-mono font-bold text-slate-900 row-total">450.00 €</td>
-            <td class="py-3 px-2 text-center no-print">
+            <td class="py-2 px-2 text-right font-mono font-bold text-slate-900 row-ht">500.00 €</td>
+            <td class="py-2 px-2 text-center no-print">
               <button onclick="removeRow(this)" class="text-rose-500 hover:text-rose-700 font-bold">×</button>
             </td>
           </tr>
@@ -202,133 +254,248 @@
       </table>
     </div>
 
-    <!-- Totals Area -->
-    <div class="flex justify-end my-6">
-      <div class="w-80 bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+    <!-- Totals & Banking Details Area -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-6 items-start">
+      
+      <!-- Bank Coordinates (IBAN) -->
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-1">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-1">Règlement par virement</span>
+        <div>Banque : <input type="text" id="bankName" value="VOTRE BANQUE" class="font-semibold text-slate-800 focus:outline-none"></div>
+        <div>IBAN : <input type="text" id="bankIban" value="FR76 0000 0000 0000 0000 0000 000" class="font-mono text-slate-800 text-[11px] focus:outline-none w-full"></div>
+        <div>BIC / SWIFT : <input type="text" id="bankBic" value="BNPAFRPPXXX" class="font-mono text-slate-800 text-[11px] focus:outline-none"></div>
+      </div>
+
+      <!-- Financial Totals -->
+      <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
         <div class="flex justify-between text-slate-600">
           <span>Total Hors Taxes (HT) :</span>
-          <span class="font-mono font-bold text-slate-900" id="subtotalHT">450.00 €</span>
+          <span class="font-mono font-bold text-slate-900" id="totalHT">500.00 €</span>
         </div>
         <div class="flex justify-between text-slate-600">
           <span>Montant TVA :</span>
-          <span class="font-mono font-bold text-slate-900" id="totalTVA">90.00 €</span>
+          <span class="font-mono font-bold text-slate-900" id="totalTVA">100.00 €</span>
         </div>
-        <div class="border-t border-slate-300 pt-3 flex justify-between text-sm font-black text-slate-900">
+        <div class="border-t border-slate-300 pt-2 flex justify-between text-sm font-black text-slate-950">
           <span>Net à Payer (TTC) :</span>
-          <span class="font-mono text-indigo-700 text-lg" id="totalTTC">540.00 €</span>
+          <span class="font-mono text-indigo-700 text-base" id="totalTTC">600.00 €</span>
         </div>
       </div>
+
     </div>
 
-    <!-- Mandatory Legal Penalty Block (Code de commerce) -->
-    <div class="border-t border-slate-200 pt-6 mt-6 text-[10px] text-slate-500 leading-relaxed space-y-1.5">
-      <p><strong>Conditions de règlement :</strong> Règlement à 30 jours date d'émission par virement bancaire. Aucun escompte accordé pour paiement anticipé.</p>
-      <p><strong>Pénalités de retard légales (Art. L.441-10 et L.441-16 Code de commerce) :</strong> En cas de retard de paiement, seront exigibles de plein droit sans qu'un rappel soit nécessaire : des pénalités de retard calculées sur la base du taux d'intérêt appliqué par la Banque Centrale Européenne (BCE) à son opération de refinancement la plus récente majoré de 10 points de pourcentage, ainsi qu'une <strong>indemnité forfaitaire de 40 € (quarante euros) pour frais de recouvrement</strong>.</p>
-      <div class="pt-2 flex items-center justify-between text-[9px] text-slate-400">
-        <span>Norme : Factur-X / CII / EN 16931</span>
-        <span>Émis par Pixelthings Solutions</span>
+    <!-- Mandatory Legal Penalty Block (Art. L.441-10 & L.441-16 Code de commerce) -->
+    <div class="border-t border-slate-200 pt-4 mt-4 text-[9.5pt] text-slate-500 leading-snug space-y-1 page-break-inside-avoid">
+      <p><strong>Conditions de règlement :</strong> Paiement à 30 jours date d'émission par virement bancaire. Pas d'escompte pour paiement anticipé.</p>
+      <p><strong>Pénalités de retard légales (Art. L.441-10 et L.441-16 du Code de commerce) :</strong> En cas de retard de paiement, seront exigibles de plein droit sans qu'un rappel soit nécessaire des pénalités de retard égales au taux d'intérêt appliqué par la Banque Centrale Européenne (BCE) à son opération de refinancement la plus récente majoré de 10 points de pourcentage, ainsi qu'une <strong>indemnité forfaitaire de 40 € (quarante euros) pour frais de recouvrement</strong>.</p>
+      <div class="pt-2 flex items-center justify-between text-[8pt] text-slate-400">
+        <span>Conforme Art. 242 nonies A de l'annexe II au CGI</span>
+        <span>Norme Factur-X / CII / EN 16931</span>
       </div>
     </div>
 
   </div>
 
+  <!-- Locked Modal for Demo Users -->
+  <div id="unlockModal" class="no-print fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl relative">
+      <button onclick="closeUnlockModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white font-bold text-lg">×</button>
+      <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center mx-auto text-xl font-bold mb-3">
+        🔒
+      </div>
+      <h3 class="text-xl font-extrabold text-white">Personnalisation Réservée aux Abonnés</h3>
+      <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+        Vous êtes actuellement en <strong>mode spécimen</strong>. Pour personnaliser les données émetteur/client, enregistrer vos profils d'articles et imprimer vos factures sans filigrane, activez votre accès :
+      </p>
+      <div class="mt-6 space-y-2.5">
+        <a href="/app.html" class="block w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-black text-xs py-3 rounded-xl shadow-lg transition-transform hover:scale-105">
+          ⚡ S'abonner à ConformiFacture (10 $/mois)
+        </a>
+        <a href="/index.html#commander" class="block w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 rounded-xl border border-slate-700">
+          Acheter le Pack Téléchargeable (9,90 € unique)
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
-    function validateSiren() {
-      const input = document.getElementById('clientSiren');
-      const badge = document.getElementById('sirenBadge');
-      const siren = input.value.replace(/\s+/g, '');
-      
-      if (!/^\d{9}$/.test(siren)) {
-        badge.textContent = "✗ Invalide (9 chiffres)";
-        badge.className = "text-[10px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded";
-        return false;
-      }
-      
-      let sum = 0;
-      for (let i = 0; i < 9; i++) {
-        let digit = parseInt(siren.charAt(i), 10);
-        if ((8 - i) % 2 === 1) {
-          digit *= 2;
-          if (digit > 9) digit -= 9;
-        }
-        sum += digit;
-      }
-      
-      if (sum % 10 === 0) {
-        badge.textContent = "✓ SIREN Valide (Luhn)";
-        badge.className = "text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded";
-        return true;
+    // Vérification de l'état d'abonnement / achat
+    function checkLicenseState() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isPaidParam = urlParams.get('unlocked') === 'true' || urlParams.get('plan') || urlParams.get('session_id');
+      const storedLicense = localStorage.getItem('conformi_license_token');
+
+      const isUnlocked = isPaidParam || (storedLicense && storedLicense.startsWith('CONF-PRO'));
+
+      const watermark = document.getElementById('demoWatermark');
+      const notice = document.getElementById('demoNoticeBanner');
+      const pill = document.getElementById('accessPill');
+      const addBtn = document.getElementById('addBtn');
+      const saveProfileBtn = document.getElementById('saveProfileBtn');
+      const inputs = document.querySelectorAll('input, select');
+
+      if (isUnlocked) {
+        // MODE PRO : Tout est débloqué
+        watermark.classList.add('hidden');
+        notice.classList.add('hidden');
+        pill.textContent = "✓ Mode Pro Activé";
+        pill.className = "text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+        addBtn.classList.remove('hidden');
+        saveProfileBtn.classList.remove('hidden');
+        inputs.forEach(i => i.removeAttribute('readonly'));
+
+        // Charger profil sauvegardé si existant
+        loadSavedProfile();
       } else {
-        badge.textContent = "✗ Erreur clé Luhn";
-        badge.className = "text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded";
-        return false;
+        // MODE DÉMO : Champs verrouillés en lecture seule
+        watermark.classList.remove('hidden');
+        notice.classList.remove('hidden');
+        pill.textContent = "🔒 Spécimen Démo";
+        pill.className = "text-[10px] font-mono px-2 py-0.5 rounded-full font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        addBtn.classList.add('hidden');
+        saveProfileBtn.classList.add('hidden');
+        inputs.forEach(i => i.setAttribute('readonly', 'true'));
+      }
+      return isUnlocked;
+    }
+
+    function handlePrintOrUnlock() {
+      const isUnlocked = checkLicenseState();
+      if (!isUnlocked) {
+        document.getElementById('unlockModal').classList.remove('hidden');
+      } else {
+        window.print();
       }
     }
 
-    function calculateTotal() {
+    function closeUnlockModal() {
+      document.getElementById('unlockModal').classList.add('hidden');
+    }
+
+    function validateLuhnInline() {
+      const val = document.getElementById('buyerSiren').value.replace(/\s+/g, '');
+      const badge = document.getElementById('sirenBadge');
+      if (!/^\d{9}$/.test(val)) {
+        badge.textContent = "✗ Invalide (9 ch.)";
+        badge.className = "text-[9px] font-mono font-bold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded";
+        return;
+      }
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        let d = parseInt(val.charAt(i), 10);
+        if ((8 - i) % 2 === 1) {
+          d *= 2;
+          if (d > 9) d -= 9;
+        }
+        sum += d;
+      }
+      if (sum % 10 === 0) {
+        badge.textContent = "✓ Luhn Valide";
+        badge.className = "text-[9px] font-mono font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded";
+      } else {
+        badge.textContent = "✗ Erreur Clé";
+        badge.className = "text-[9px] font-mono font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded";
+      }
+    }
+
+    function calcTotals() {
       const rows = document.querySelectorAll('.item-row');
       let subtotal = 0;
       let totalTva = 0;
 
-      rows.forEach(row => {
-        const qty = parseFloat(row.querySelector('.qty-input').value) || 0;
-        const price = parseFloat(row.querySelector('.price-input').value) || 0;
-        const tvaRate = parseFloat(row.querySelector('.tva-select').value) || 0;
+      rows.forEach(r => {
+        const qty = parseFloat(r.querySelector('.qty-val').value) || 0;
+        const price = parseFloat(r.querySelector('.price-val').value) || 0;
+        const rate = parseFloat(r.querySelector('.tva-val').value) || 0;
 
         const rowHT = qty * price;
-        const rowTVA = rowHT * tvaRate;
+        const rowTVA = rowHT * rate;
 
-        row.querySelector('.row-total').textContent = rowHT.toFixed(2) + ' €';
-
+        r.querySelector('.row-ht').textContent = rowHT.toFixed(2) + ' €';
         subtotal += rowHT;
         totalTva += rowTVA;
       });
 
-      document.getElementById('subtotalHT').textContent = subtotal.toFixed(2) + ' €';
+      document.getElementById('totalHT').textContent = subtotal.toFixed(2) + ' €';
       document.getElementById('totalTVA').textContent = totalTva.toFixed(2) + ' €';
       document.getElementById('totalTTC').textContent = (subtotal + totalTva).toFixed(2) + ' €';
     }
 
-    function addLineItem() {
+    function addRow() {
       const tbody = document.getElementById('itemsBody');
       const tr = document.createElement('tr');
       tr.className = 'item-row';
       tr.innerHTML = `
-        <td class="py-3 px-2">
-          <input type="text" placeholder="Description de la prestation..." class="w-full font-semibold text-slate-900 focus:outline-none">
+        <td class="py-2 px-2">
+          <input type="text" placeholder="Nouvelle prestation..." class="w-full font-medium text-slate-900 focus:outline-none">
         </td>
-        <td class="py-3 px-2 text-center">
-          <input type="number" value="1" min="1" oninput="calculateTotal()" class="w-16 text-center border rounded py-1 qty-input focus:outline-none font-mono">
+        <td class="py-2 px-2 text-center">
+          <input type="number" value="1" min="1" oninput="calcTotals()" class="w-12 text-center border rounded py-0.5 qty-val focus:outline-none font-mono">
         </td>
-        <td class="py-3 px-2 text-right">
-          <input type="number" value="100.00" step="0.01" oninput="calculateTotal()" class="w-24 text-right border rounded py-1 px-1 price-input focus:outline-none font-mono"> €
+        <td class="py-2 px-2 text-right">
+          <input type="number" value="100.00" step="0.01" oninput="calcTotals()" class="w-20 text-right border rounded py-0.5 px-1 price-val focus:outline-none font-mono"> €
         </td>
-        <td class="py-3 px-2 text-center">
-          <select onchange="calculateTotal()" class="tva-select border rounded py-1 px-1 focus:outline-none font-mono text-xs">
+        <td class="py-2 px-2 text-center">
+          <select onchange="calcTotals()" class="tva-val border rounded py-0.5 px-1 focus:outline-none font-mono text-xs">
             <option value="0.20">20%</option>
             <option value="0.10">10%</option>
-            <option value="0.055">5.5%</option>
             <option value="0.00">0%</option>
           </select>
         </td>
-        <td class="py-3 px-2 text-right font-mono font-bold text-slate-900 row-total">100.00 €</td>
-        <td class="py-3 px-2 text-center no-print">
+        <td class="py-2 px-2 text-right font-mono font-bold text-slate-900 row-ht">100.00 €</td>
+        <td class="py-2 px-2 text-center no-print">
           <button onclick="removeRow(this)" class="text-rose-500 hover:text-rose-700 font-bold">×</button>
         </td>
       `;
       tbody.appendChild(tr);
-      calculateTotal();
+      calcTotals();
     }
 
     function removeRow(btn) {
       const rows = document.querySelectorAll('.item-row');
       if (rows.length > 1) {
         btn.closest('tr').remove();
-        calculateTotal();
+        calcTotals();
       }
     }
 
-    calculateTotal();
+    function saveCurrentAsProfile() {
+      const profile = {
+        sellerName: document.getElementById('sellerName').value,
+        sellerLegal: document.getElementById('sellerLegal').value,
+        sellerSiret: document.getElementById('sellerSiret').value,
+        sellerTva: document.getElementById('sellerTva').value,
+        sellerAddress: document.getElementById('sellerAddress').value,
+        sellerContact: document.getElementById('sellerContact').value,
+        bankName: document.getElementById('bankName').value,
+        bankIban: document.getElementById('bankIban').value,
+        bankBic: document.getElementById('bankBic').value
+      };
+      localStorage.setItem('conformi_user_profile', JSON.stringify(profile));
+      alert("✅ Profil émetteur mémorisé avec succès ! Il sera pré-rempli automatiquement.");
+    }
+
+    function loadSavedProfile() {
+      const saved = localStorage.getItem('conformi_user_profile');
+      if (saved) {
+        try {
+          const p = JSON.parse(saved);
+          if (p.sellerName) document.getElementById('sellerName').value = p.sellerName;
+          if (p.sellerLegal) document.getElementById('sellerLegal').value = p.sellerLegal;
+          if (p.sellerSiret) document.getElementById('sellerSiret').value = p.sellerSiret;
+          if (p.sellerTva) document.getElementById('sellerTva').value = p.sellerTva;
+          if (p.sellerAddress) document.getElementById('sellerAddress').value = p.sellerAddress;
+          if (p.sellerContact) document.getElementById('sellerContact').value = p.sellerContact;
+          if (p.bankName) document.getElementById('bankName').value = p.bankName;
+          if (p.bankIban) document.getElementById('bankIban').value = p.bankIban;
+          if (p.bankBic) document.getElementById('bankBic').value = p.bankBic;
+          if (p.sellerName) document.getElementById('logoInitial').textContent = p.sellerName.charAt(0).toUpperCase();
+        } catch (e) {}
+      }
+    }
+
+    // Init
+    checkLicenseState();
+    calcTotals();
   </script>
 </body>
 </html>

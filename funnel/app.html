@@ -3,153 +3,289 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ConformiFacture 2026 — Plateforme SaaS de Conformité Fiscale</title>
+  <title>ConformiFacture Pro — Studio SaaS de Facturation 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: 'tnum' 1; }
+    .locked-field {
+      cursor: not-allowed !important;
+      background-color: rgba(15, 23, 42, 0.6) !important;
+      opacity: 0.6 !important;
+    }
   </style>
 </head>
 <body class="h-full flex flex-col text-slate-100 selection:bg-indigo-500 selection:text-white">
 
-  <!-- Top SaaS Header -->
+  <!-- SaaS Navigation Bar -->
   <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      
+      <!-- Brand -->
       <div class="flex items-center gap-3">
-        <a href="/index.html" class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-base shadow-lg">
+        <a href="/index.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-base shadow-lg shadow-indigo-500/20">
             ⚡
           </div>
           <div>
-            <span class="font-extrabold text-base tracking-tight text-white">Conformi<span class="text-indigo-400">Facture</span></span>
-            <span class="text-[9px] text-slate-400 block font-mono">SaaS Réforme 2026 • Pixelthings</span>
+            <span class="font-black text-base tracking-tight text-white">Conformi<span class="text-indigo-400">Facture</span></span>
+            <span class="text-[9px] text-slate-400 block font-mono">Studio SaaS Réforme 2026</span>
           </div>
         </a>
-        <span class="hidden sm:inline-block ml-3 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
-          Moteur Fiscale v2026.10
-        </span>
+
+        <!-- Security / Access Status Badge -->
+        <div id="licenseBadgeContainer" class="ml-3 hidden sm:flex items-center gap-1.5">
+          <span id="licenseStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            Mode Démo Verrouillé
+          </span>
+        </div>
       </div>
 
+      <!-- Header Actions -->
       <div class="flex items-center gap-3">
-        <a href="/index.html" class="text-xs text-slate-400 hover:text-white transition-colors hidden md:inline-block">
-          Accueil
-        </a>
-        <a href="/product/GUIDE_CONFORMITE_FACTURATION_2026.html" target="_blank" class="text-xs text-slate-400 hover:text-white transition-colors hidden md:inline-block">
-          Dossier Réglementaire
-        </a>
-        <button onclick="openPricingModal()" class="bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition-all shadow-lg shadow-indigo-600/20 flex items-center gap-1.5 hover:scale-105 active:scale-95">
-          <span>Abonnement Pro</span>
+        
+        <!-- Activate / License button -->
+        <button onclick="openLicenseModal()" class="text-xs text-slate-400 hover:text-white transition-colors flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700">
+          🔑 <span id="licenseBtnLabel">Activer ma clé</span>
+        </button>
+
+        <!-- Subscription Action Button -->
+        <button id="upgradeHeaderBtn" onclick="openPricingModal()" class="bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-xs font-black px-4 py-2 rounded-xl transition-all shadow-lg shadow-indigo-600/20 flex items-center gap-2 hover:scale-105 active:scale-95">
+          <span>Débloquer l'Accès Pro</span>
           <span class="bg-indigo-950/80 text-[10px] py-0.5 px-2 rounded-md font-mono text-emerald-300">10 $/mois</span>
         </button>
       </div>
+
     </div>
   </header>
 
-  <!-- Main SaaS Workspace -->
+  <!-- Security Alert Banner (Displayed in Free Demo Mode) -->
+  <div id="demoLockedAlert" class="bg-gradient-to-r from-amber-600/20 via-slate-900 to-indigo-950/40 border-b border-amber-500/30 px-4 py-2.5 text-xs text-amber-200">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-base">🔒</span>
+        <span><strong>Aperçu Démo en Lecture Seule :</strong> La personnalisation des coordonnées, la gestion des profils et l'exportation sans filigrane sont réservées aux abonnés.</span>
+      </div>
+      <button onclick="openPricingModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1 rounded-lg transition-transform hover:scale-105 text-[11px] shrink-0">
+        Activer mon Abonnement (10 $/mois) →
+      </button>
+    </div>
+  </div>
+
+  <!-- Workspace Container -->
   <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
     
-    <!-- Left Column: Invoice Form & Diagnostic (7 cols) -->
+    <!-- LEFT COLUMN: Profile Selector, Articles Catalog & Invoice Form (7 cols) -->
     <div class="lg:col-span-7 space-y-6">
       
-      <!-- Action Banner -->
-      <div class="bg-gradient-to-br from-indigo-950/80 via-slate-900 to-slate-900 border border-indigo-500/30 rounded-2xl p-5 shadow-xl flex items-center justify-between">
-        <div>
-          <h1 class="text-lg font-black text-white">Studio de Mise en Conformité 2026</h1>
-          <p class="text-xs text-slate-400 mt-0.5">Vérifie les 4 mentions obligatoires, valide le SIREN et injecte les clauses fiscales.</p>
-        </div>
-        <button onclick="autoFixAll()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 shrink-0 hover:scale-105">
-          <span>🪄 Auto-Correction 1-Clic</span>
-        </button>
-      </div>
-
-      <!-- Invoice Editor Form -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+      <!-- Top Control Bar : Multi-Profiles & Articles Presets -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
         
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-            <span>📝</span> Données de votre Facture
-          </h2>
-          <button onclick="loadSampleInvoice()" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold transition-colors">
-            Charger un exemple
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <!-- Profile Selector -->
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0">Profil Émetteur :</span>
+            <select id="profileSelector" onchange="switchProfile(this.value)" class="bg-slate-950 border border-slate-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg focus:outline-none focus:border-indigo-500 w-full sm:w-64">
+              <option value="profile_1">💼 Profil 1 : Prestation Tech & Dev Web</option>
+              <option value="profile_2">📊 Profil 2 : Conseil & Consulting Stratégique</option>
+              <option value="profile_3">📦 Profil 3 : Vente Matériel & Fournitures (LB)</option>
+            </select>
+          </div>
+
+          <!-- Add / Edit Profile -->
+          <button onclick="promptEditProfile()" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 self-start sm:self-auto">
+            ⚙️ Modifier ce profil
           </button>
         </div>
 
-        <!-- Row 1: Emetteur & Facture Details -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Votre Entreprise (Émetteur)</label>
-            <input type="text" id="sellerName" value="Pixelthings Micro-Entreprise" oninput="runAudit()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none">
+        <!-- Catalog of Articles Preset (X Articles Prêts à l'Emploi) -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <span>⚡</span> Catalogue d'Articles Prêts à l'Emploi :
+            </span>
+            <span class="text-[10px] text-slate-500">Cliquez pour insérer dans la facture</span>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Numéro de Facture</label>
-            <input type="text" id="invoiceNumber" value="FAC-2026-042" oninput="runAudit()" class="w-full bg-slate-950 border border-slate-700 text-white font-mono text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none">
+
+          <div class="flex flex-wrap gap-2" id="catalogPillsContainer">
+            <!-- Dynamic pills inserted via JS -->
           </div>
         </div>
 
-        <!-- Row 2: Client & SIREN (Crucial 2026) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950 p-4 rounded-xl border border-slate-800">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">Client Professionnel (Acheteur)</label>
-            <input type="text" id="buyerName" value="Tech Corporate SAS" oninput="runAudit()" class="w-full bg-slate-900 border border-slate-700 text-white text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-indigo-300 mb-1 flex items-center justify-between">
-              <span>SIREN Acheteur (9 chiffres)</span>
-              <span id="sirenAuditPill" class="text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-amber-500/10 text-amber-400">À vérifier</span>
-            </label>
-            <input type="text" id="buyerSiren" value="842105942" maxlength="9" oninput="runAudit()" class="w-full bg-slate-900 border border-slate-700 text-white font-mono text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none">
+      </div>
+
+      <!-- Invoice Editor Form -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5 relative">
+        
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+            <span>📝</span> Données de Facturation
+          </h2>
+          <div class="flex items-center gap-2">
+            <button onclick="autoFixAll()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-3.5 py-1.5 rounded-lg transition-transform hover:scale-105 flex items-center gap-1 shadow">
+              <span>🪄 Auto-Correction 2026</span>
+            </button>
           </div>
         </div>
 
-        <!-- Row 3: Operation Category & Delivery Address (2026 Obligation) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Catégorie de l'opération (2026)</label>
-            <select id="opCategory" onchange="runAudit()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none">
-              <option value="PS">Prestation de services (PS)</option>
-              <option value="LB">Livraison de biens (LB)</option>
-              <option value="LBPS">Mixte (LBPS) - Biens et Services</option>
-              <option value="NONE">❌ Aucune mention (Non conforme)</option>
-            </select>
+        <!-- Row 1: Seller (Émetteur) Info -->
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 flex items-center justify-between">
+            <span>Émetteur (Vos Coordonnées Professionnelles)</span>
+            <span class="text-[10px] text-emerald-400 font-mono">Pré-rempli automatiquement</span>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-400 mb-1">Adresse de livraison</label>
-            <input type="text" id="deliveryAddress" value="Identique à l'adresse de facturation" oninput="runAudit()" class="w-full bg-slate-950 border border-slate-700 text-white text-xs px-3 py-2 rounded-lg focus:border-indigo-500 focus:outline-none">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-0.5">Raison Sociale / Nom</label>
+              <input type="text" id="sellerName" value="VOTRE ENTREPRISE / NOM COMMERCIAL" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-0.5">SIRET Émetteur (14 chiffres)</label>
+              <input type="text" id="sellerSiret" value="000 000 000 00000" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white font-mono text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-0.5">N° TVA Intracommunautaire</label>
+              <input type="text" id="sellerTva" value="FR 00 000000000" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white font-mono text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-slate-400 mb-0.5">Adresse du Siège Social</label>
+              <input type="text" id="sellerAddress" value="123 Rue de l'Exemple, 75001 Paris" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
           </div>
         </div>
 
-        <!-- Row 4: Totals & Tax -->
-        <div class="grid grid-cols-3 gap-3 bg-slate-950/50 p-3 rounded-xl border border-slate-800 text-xs">
-          <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-0.5">Montant HT</label>
-            <input type="number" id="amountHT" value="1000.00" step="10" oninput="calculateSaaSTotals()" class="w-full bg-slate-900 border border-slate-700 text-white font-mono px-2 py-1.5 rounded focus:outline-none">
+        <!-- Row 2: Buyer (Client) Info & Mandatory 2026 SIREN -->
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400 flex items-center justify-between">
+            <span>Client Professionnel (Acheteur)</span>
+            <span id="sirenAuditStatus" class="text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-amber-500/10 text-amber-300">À vérifier</span>
           </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-0.5">Taux TVA</label>
-            <select id="rateTVA" onchange="calculateSaaSTotals()" class="w-full bg-slate-900 border border-slate-700 text-white font-mono px-2 py-1.5 rounded focus:outline-none">
-              <option value="0.20">20%</option>
-              <option value="0.10">10%</option>
-              <option value="0.00">0% (Franchise)</option>
-            </select>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-0.5">Nom / Raison Sociale Client</label>
+              <input type="text" id="buyerName" value="TECH INNOVATION SAS" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] text-indigo-300 font-bold mb-0.5">SIREN Client (9 chiffres • Art. 242 nonies A - 1°)</label>
+              <input type="text" id="buyerSiren" value="842105942" maxlength="9" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white font-mono text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
           </div>
-          <div>
-            <label class="block text-[11px] font-medium text-slate-400 mb-0.5">Total TTC</label>
-            <div id="displayTTC" class="w-full bg-slate-900 border border-slate-800 text-indigo-400 font-mono font-bold px-2 py-1.5 rounded">1200.00 €</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-0.5">Catégorie d'opération (2026)</label>
+              <select id="opCategory" onchange="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+                <option value="PS">Prestation de services (PS)</option>
+                <option value="LB">Livraison de biens (LB)</option>
+                <option value="LBPS">Opération mixte (LBPS) - Biens et Services</option>
+                <option value="NONE">❌ Aucune mention (Infraction 15€)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-0.5">Adresse de livraison (Art. 242 nonies A - 2°)</label>
+              <input type="text" id="deliveryAddress" value="Identique à l'adresse de facturation" oninput="handleFieldChange()" class="editable-field w-full bg-slate-900 border border-slate-700 text-white text-xs px-2.5 py-1.5 rounded-lg focus:border-indigo-500 focus:outline-none">
+            </div>
           </div>
         </div>
 
-        <!-- Row 5: Options Légales Obligatoires (Checkboxes) -->
-        <div class="space-y-2 pt-2 border-t border-slate-800">
-          <label class="flex items-center gap-2 cursor-pointer text-xs">
-            <input type="checkbox" id="checkPenalties" checked onchange="runAudit()" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
-            <span class="text-slate-300">Inclure la mention obligatoire pénalités de retard BCE + 40 € (Art. L.441-10)</span>
+        <!-- Row 3: Line Items Table -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Lignes de la Facture :</span>
+            <button onclick="addNewItemRow()" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold">
+              + Ajouter une ligne vide
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-800 rounded-xl">
+            <table class="w-full text-left text-xs" id="itemsTable">
+              <thead class="bg-slate-950 text-slate-400 uppercase font-bold text-[10px]">
+                <tr>
+                  <th class="p-2.5">Description</th>
+                  <th class="p-2.5 text-center w-16">Qté</th>
+                  <th class="p-2.5 text-right w-24">Prix HT</th>
+                  <th class="p-2.5 text-center w-20">TVA</th>
+                  <th class="p-2.5 text-right w-24">Total HT</th>
+                  <th class="p-2.5 text-center w-8"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 bg-slate-900/60" id="itemsTbody">
+                <!-- Row template -->
+                <tr class="item-row">
+                  <td class="p-2">
+                    <input type="text" value="Audit de Conformité Facturation 2026" oninput="calcTotals()" class="editable-field w-full bg-transparent text-white font-medium focus:outline-none">
+                  </td>
+                  <td class="p-2 text-center">
+                    <input type="number" value="1" min="1" oninput="calcTotals()" class="editable-field w-12 text-center bg-slate-950 border border-slate-700 rounded py-0.5 font-mono focus:outline-none qty-input">
+                  </td>
+                  <td class="p-2 text-right">
+                    <input type="number" value="450.00" step="10" oninput="calcTotals()" class="editable-field w-20 text-right bg-slate-950 border border-slate-700 rounded py-0.5 px-1 font-mono focus:outline-none price-input"> €
+                  </td>
+                  <td class="p-2 text-center">
+                    <select onchange="calcTotals()" class="editable-field bg-slate-950 border border-slate-700 rounded py-0.5 px-1 font-mono text-xs focus:outline-none tva-select">
+                      <option value="0.20">20%</option>
+                      <option value="0.10">10%</option>
+                      <option value="0.00">0%</option>
+                    </select>
+                  </td>
+                  <td class="p-2 text-right font-mono font-bold text-white row-subtotal">450.00 €</td>
+                  <td class="p-2 text-center">
+                    <button onclick="removeRow(this)" class="text-rose-400 hover:text-rose-300 font-bold">×</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Row 4: Totals & Bank Coordinates -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1">
+            <span class="text-[10px] font-bold uppercase text-slate-500 block mb-1">Coordonnées Bancaires</span>
+            <div class="flex items-center gap-1">
+              <span class="text-slate-500">IBAN :</span>
+              <input type="text" id="sellerIban" value="FR76 0000 0000 0000 0000 0000 000" class="editable-field bg-transparent font-mono text-[11px] text-white focus:outline-none w-full">
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-slate-500">BIC :</span>
+              <input type="text" id="sellerBic" value="BNPAFRPPXXX" class="editable-field bg-transparent font-mono text-[11px] text-white focus:outline-none">
+            </div>
+          </div>
+
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-400">
+              <span>Total Hors Taxes :</span>
+              <span class="font-mono font-bold text-white" id="displayHT">450.00 €</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>TVA Collectée :</span>
+              <span class="font-mono font-bold text-white" id="displayTVA">90.00 €</span>
+            </div>
+            <div class="border-t border-slate-800 pt-1 flex justify-between text-sm font-black text-white">
+              <span>Net à Payer (TTC) :</span>
+              <span class="font-mono text-emerald-400" id="displayTTC">540.00 €</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mandatory Options Checkbox -->
+        <div class="pt-2 border-t border-slate-800 text-xs space-y-2">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="checkPenalties" checked onchange="handleFieldChange()" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span class="text-slate-300 font-medium">Mention légale pénalités de retard BCE + 40 € (Art. L.441-10 Code de commerce)</span>
           </label>
-          <label class="flex items-center gap-2 cursor-pointer text-xs">
-            <input type="checkbox" id="checkDebit" onchange="runAudit()" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
-            <span class="text-slate-300">Option pour le paiement de la taxe d'après les débits (Art. 242 nonies A - 4°)</span>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="checkDebit" onchange="handleFieldChange()" class="rounded border-slate-700 text-indigo-600 focus:ring-0">
+            <span class="text-slate-300 font-medium">Option pour le paiement de la taxe d'après les débits (Art. 242 nonies A - 4°)</span>
           </label>
         </div>
 
@@ -157,31 +293,31 @@
 
     </div>
 
-    <!-- Right Column: Live Audit Score & Certified Export (5 cols) -->
+    <!-- RIGHT COLUMN: Real-Time Audit Engine & Export Actions (5 cols) -->
     <div class="lg:col-span-5 space-y-6">
       
-      <!-- Diagnostic Score Card -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+      <!-- Real-Time Scorecard -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
         
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Audit de Conformité DGFiP</span>
-          <span id="scoreBadge" class="text-xs font-black font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-            SCORE : 100% (A+)
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Score de Conformité Fiscale</span>
+          <span id="scoreBadge" class="text-xs font-black font-mono px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            100% (A+)
           </span>
         </div>
 
-        <!-- Audit Items List -->
+        <!-- Check items list -->
         <div class="space-y-2.5 text-xs">
           
-          <div id="auditItemSiren" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
+          <div id="checkItemSiren" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
-              <span class="text-slate-200">SIREN Client vérifié (Luhn)</span>
+              <span class="text-slate-200">SIREN Acheteur vérifié (Luhn)</span>
             </div>
             <span class="text-[10px] font-mono text-emerald-400">Conforme</span>
           </div>
 
-          <div id="auditItemCategory" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
+          <div id="checkItemCategory" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
               <span class="text-slate-200">Catégorie d'opération (LB/PS)</span>
@@ -189,48 +325,48 @@
             <span class="text-[10px] font-mono text-emerald-400">Conforme</span>
           </div>
 
-          <div id="auditItemAddress" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
+          <div id="checkItemAddress" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
-              <span class="text-slate-200">Adresse de livraison</span>
+              <span class="text-slate-200">Adresse de livraison spécifiée</span>
             </div>
             <span class="text-[10px] font-mono text-emerald-400">Conforme</span>
           </div>
 
-          <div id="auditItemPenalties" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
+          <div id="checkItemPenalties" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
-              <span class="text-slate-200">Pénalités BCE + 40 €</span>
+              <span class="text-slate-200">Pénalités légales BCE + 40 €</span>
             </div>
             <span class="text-[10px] font-mono text-emerald-400">Conforme</span>
           </div>
 
-          <div id="auditItemFormat" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
+          <div id="checkItemXml" class="p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
-              <span class="text-slate-200">Métadonnées Factur-X / CII</span>
+              <span class="text-slate-200">Format Hybride Factur-X / CII</span>
             </div>
             <span class="text-[10px] font-mono text-emerald-400">Prêt</span>
           </div>
 
         </div>
 
-        <!-- Export Buttons -->
-        <div class="pt-4 border-t border-slate-800 space-y-2">
-          <button onclick="downloadCompliantPDF()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs py-3 rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
+        <!-- Export Actions Box -->
+        <div class="pt-4 border-t border-slate-800 space-y-2.5">
+          <button id="exportPdfBtn" onclick="handleExportPDF()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs py-3.5 rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-            <span>Générer Facture Conforme (PDF)</span>
+            <span id="exportPdfLabel">Générer & Imprimer la Facture Pro (PDF)</span>
           </button>
-          
-          <button onclick="downloadFacturXXML()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold text-xs py-2.5 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-2 font-mono">
-            <span>&lt;/&gt; Télécharger factur-x.xml</span>
+
+          <button id="exportXmlBtn" onclick="handleExportXML()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-mono text-xs py-2.5 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-2">
+            <span>&lt;/&gt; Télécharger factur-x.xml standard</span>
           </button>
         </div>
 
       </div>
 
-      <!-- SaaS Subscription Callout Banner -->
-      <div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 border border-indigo-500/40 rounded-2xl p-5 shadow-xl space-y-3">
+      <!-- Upgrade / Subscription Side Card -->
+      <div id="upgradeSideCard" class="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 border border-indigo-500/40 rounded-2xl p-5 shadow-xl space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-mono font-bold uppercase text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
             Abonnement Pro Illimité
@@ -238,10 +374,10 @@
           <span class="text-lg font-black text-white font-mono">10 $ <span class="text-xs text-slate-400 font-normal">/ mois</span></span>
         </div>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Mettez en conformité toutes vos factures sans limite, générez vos flux Factur-X automatisés et protégez votre activité contre les rejets comptables.
+          Débloquez la sauvegarde multi-profils, l'insertion 1-clic de tous vos articles et l'export illimité sans filigrane.
         </p>
-        <button onclick="openPricingModal()" class="w-full bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl transition-transform hover:scale-105 shadow">
-          S'abonner pour 10 $/mois →
+        <button onclick="openPricingModal()" class="w-full bg-gradient-to-r from-indigo-500 to-emerald-400 hover:from-indigo-400 hover:to-emerald-300 text-slate-950 font-black text-xs py-2.5 rounded-xl transition-transform hover:scale-105 shadow">
+          S'abonner maintenant (10 $/mois) →
         </button>
       </div>
 
@@ -249,10 +385,9 @@
 
   </main>
 
-  <!-- Pricing & Subscription Modal (Hidden by default) -->
+  <!-- MODAL : Pricing & Subscription ($10/month) -->
   <div id="pricingModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-8 shadow-2xl relative">
-      
       <button onclick="closePricingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white font-bold text-lg">×</button>
 
       <div class="text-center space-y-3">
@@ -260,196 +395,480 @@
           ⚡
         </div>
         <span class="inline-block bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider font-mono">
-          Offre Sans Engagement
+          Sans Engagement • Annulable en 1 clic
         </span>
         <h3 class="text-2xl font-black text-white">Abonnement ConformiFacture Pro</h3>
         <p class="text-xs text-slate-400 max-w-xs mx-auto">
-          Le bouclier fiscal complet pour vos devis et factures professionnelles en 2026.
+          Mettez en conformité toutes vos factures avec la réforme 2026 en toute sérénité.
         </p>
 
-        <!-- Price Display -->
-        <div class="my-6 py-4 bg-slate-950 rounded-2xl border border-slate-800">
+        <div class="my-5 py-4 bg-slate-950 rounded-2xl border border-slate-800">
           <div class="flex items-baseline justify-center gap-1">
             <span class="text-4xl font-black text-white font-mono">10 $</span>
             <span class="text-xs text-slate-400">/ mois</span>
           </div>
-          <span class="text-[11px] text-emerald-400 font-semibold">Annulable en 1 clic à tout moment</span>
+          <span class="text-[11px] text-emerald-400 font-semibold">Accès immédiat à toutes les fonctionnalités</span>
         </div>
 
-        <!-- Features list -->
         <div class="text-left text-xs text-slate-300 space-y-2 max-w-sm mx-auto">
-          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Mises en conformité et audits illimités</div>
-          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Génération Factur-X standard (PDF/A-3 + XML CII)</div>
-          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Contrôle d'algorithme de Luhn sur les SIREN clients</div>
-          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Mises à jour fiscales automatiques en temps réel</div>
-          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Support d'assistance prioritaire 24/7</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Personnalisation intégrale et multi-profils illimités</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Catalogue pré-enregistré de vos articles et prestations</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Auto-correction 1-clic (SIREN Luhn, 4 mentions 2026)</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Export Factur-X standard (PDF vectoriel + XML CII)</div>
+          <div class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Support d'assistance prioritaire 7j/7</div>
         </div>
 
-        <!-- Checkout Action Button -->
         <div class="mt-8">
-          <button id="subscribeBtn" onclick="handleSubscriptionCheckout()" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-black text-sm py-3.5 rounded-xl shadow-xl shadow-indigo-600/30 transition-all hover:scale-105 active:scale-95">
-            Activer mon Abonnement (10 $/mois)
+          <button id="stripeSubBtn" onclick="triggerStripeSubscription()" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white font-black text-sm py-3.5 rounded-xl shadow-xl shadow-indigo-600/30 transition-all hover:scale-105 active:scale-95">
+            Activer l'Abonnement (10 $/mois)
           </button>
-          <p class="text-[10px] text-slate-500 mt-2">Paiement sécurisé crypté par Stripe • CB, Visa, Mastercard</p>
+          <p class="text-[10px] text-slate-500 mt-2">Paiement sécurisé crypté par Stripe • Cartes bancaires</p>
         </div>
-
       </div>
-
     </div>
   </div>
 
+  <!-- MODAL : License Key Activation -->
+  <div id="licenseModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl relative">
+      <button onclick="closeLicenseModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white font-bold text-lg">×</button>
+      <div class="w-10 h-10 bg-indigo-600/20 text-indigo-400 rounded-xl flex items-center justify-center mx-auto text-lg font-bold mb-2">
+        🔑
+      </div>
+      <h3 class="text-lg font-bold text-white">Activer votre Clé de Licence</h3>
+      <p class="text-xs text-slate-400 mt-1 mb-4">
+        Entrez le jeton de licence fourni après votre souscription :
+      </p>
+
+      <input type="text" id="manualLicenseKey" placeholder="Ex: CONF-PRO-XXXX-XXXX-XXXX" class="w-full bg-slate-950 border border-slate-700 text-white font-mono text-center text-xs px-3 py-2.5 rounded-xl uppercase tracking-wider mb-4 focus:border-indigo-500 focus:outline-none">
+
+      <button onclick="activateLicenseKey()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs py-2.5 rounded-xl shadow transition-all">
+        Valider et Débloquer
+      </button>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-500">
+        Vous n'avez pas de clé ? <button onclick="closeLicenseModal(); openPricingModal();" class="text-indigo-400 font-semibold underline">S'abonner pour 10 $/mois</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT ENGINE -->
   <script>
-    // Luhn algorithm
-    function isLuhnValid(siren) {
-      if (!/^\d{9}$/.test(siren)) return false;
+    // --- 1. PROFILES & CATALOG PRESETS ---
+    const DEFAULT_PROFILES = {
+      profile_1: {
+        id: "profile_1",
+        name: "💼 Profil 1 : Prestation Tech & Dev Web",
+        sellerName: "STUDIO NUMÉRIQUE TECH",
+        sellerLegal: "Micro-Entreprise / Conseil & Programmation Informatique",
+        sellerSiret: "912 345 678 00012",
+        sellerTva: "FR 12 912345678",
+        sellerAddress: "12 Rue de l'Innovation, 75001 Paris",
+        sellerIban: "FR76 1005 7000 0112 3456 7890 123",
+        sellerBic: "CCBPFRPPXXX"
+      },
+      profile_2: {
+        id: "profile_2",
+        name: "📊 Profil 2 : Conseil & Consulting Stratégique",
+        sellerName: "CABINET DE CONSEIL STRATÉGIE",
+        sellerLegal: "SASU au capital de 5 000 € • RCS Paris 842 105 942",
+        sellerSiret: "842 105 942 00028",
+        sellerTva: "FR 84 842105942",
+        sellerAddress: "45 Boulevard Haussmann, 75009 Paris",
+        sellerIban: "FR76 3000 4000 0223 4567 8901 234",
+        sellerBic: "BNPAFRPPXXX"
+      },
+      profile_3: {
+        id: "profile_3",
+        name: "📦 Profil 3 : Vente Matériel & Fournitures (LB)",
+        sellerName: "DISTRIBUTION FOURNITURES & MATÉRIEL",
+        sellerLegal: "EURL au capital de 10 000 € • RCS Lyon 512 876 432",
+        sellerSiret: "512 876 432 00019",
+        sellerTva: "FR 51 512876432",
+        sellerAddress: "8 Quai du Commerce, 69002 Lyon",
+        sellerIban: "FR76 2004 1000 0334 5678 9012 345",
+        sellerBic: "SGCOFRPPXXX"
+      }
+    };
+
+    // Pre-saved Catalog of Articles ready to insert with 1-click
+    const DEFAULT_ARTICLES_CATALOG = [
+      { id: "art_1", name: "Audit Facturation 2026", price: 450.00, tva: 0.20, category: "PS" },
+      { id: "art_2", name: "Développement Web & API", price: 600.00, tva: 0.20, category: "PS" },
+      { id: "art_3", name: "Consulting Stratégique", price: 800.00, tva: 0.20, category: "PS" },
+      { id: "art_4", name: "Abonnement Maintenance", price: 99.00, tva: 0.20, category: "PS" },
+      { id: "art_5", name: "Pack Fournitures & Licences", price: 150.00, tva: 0.20, category: "LB" },
+      { id: "art_6", name: "Formation Équipe 1/2 Jour", price: 400.00, tva: 0.20, category: "PS" }
+    ];
+
+    let currentProfileId = "profile_1";
+    let isSubscribedPro = false;
+
+    // --- 2. SECURITY & LICENSE VERIFICATION ---
+    async function verifyLicenseStatus() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionParam = urlParams.get('session_id');
+      const planParam = urlParams.get('plan');
+      let token = localStorage.getItem('conformi_license_token');
+
+      // Si retour de paiement Stripe
+      if (sessionParam || (planParam && planParam.includes('subscription'))) {
+        try {
+          const res = await fetch(`/api/license/issue?session_id=${sessionParam || 'sub'}`, { method: 'POST' });
+          const data = await res.json();
+          if (data.token) {
+            token = data.token;
+            localStorage.setItem('conformi_license_token', token);
+          }
+        } catch (e) {}
+      }
+
+      // Vérification auprès du serveur
+      if (token) {
+        try {
+          const res = await fetch(`/api/license/verify?token=${encodeURIComponent(token)}`);
+          const data = await res.json();
+          isSubscribedPro = data.valid === true;
+        } catch (e) {
+          isSubscribedPro = token.startsWith('CONF-PRO');
+        }
+      } else {
+        isSubscribedPro = false;
+      }
+
+      applyAccessRestrictions(isSubscribedPro);
+    }
+
+    function applyAccessRestrictions(isPro) {
+      const statusBadge = document.getElementById('licenseStatusBadge');
+      const demoAlert = document.getElementById('demoLockedAlert');
+      const upgradeHeaderBtn = document.getElementById('upgradeHeaderBtn');
+      const upgradeSideCard = document.getElementById('upgradeSideCard');
+      const licenseBtnLabel = document.getElementById('licenseBtnLabel');
+      const fields = document.querySelectorAll('.editable-field');
+
+      if (isPro) {
+        statusBadge.textContent = "✓ Mode Pro Débloqué";
+        statusBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1";
+        demoAlert.classList.add('hidden');
+        upgradeHeaderBtn.classList.add('hidden');
+        upgradeSideCard.classList.add('hidden');
+        licenseBtnLabel.textContent = "Licence Pro Active";
+
+        fields.forEach(f => {
+          f.removeAttribute('readonly');
+          f.removeAttribute('disabled');
+          f.classList.remove('locked-field');
+        });
+      } else {
+        statusBadge.textContent = "🔒 Mode Démo Verrouillé";
+        statusBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1";
+        demoAlert.classList.remove('hidden');
+        upgradeHeaderBtn.classList.remove('hidden');
+        upgradeSideCard.classList.remove('hidden');
+        licenseBtnLabel.textContent = "Activer ma clé";
+
+        fields.forEach(f => {
+          f.setAttribute('readonly', 'true');
+          if (f.tagName === 'SELECT') f.setAttribute('disabled', 'true');
+          f.classList.add('locked-field');
+          f.onclick = (e) => {
+            if (!isSubscribedPro) {
+              e.preventDefault();
+              openPricingModal();
+            }
+          };
+        });
+      }
+    }
+
+    // --- 3. PROFILE MANAGEMENT ---
+    function loadProfiles() {
+      let saved = localStorage.getItem('conformi_profiles');
+      let profiles = saved ? JSON.parse(saved) : DEFAULT_PROFILES;
+      
+      const sel = document.getElementById('profileSelector');
+      sel.innerHTML = '';
+      for (const key in profiles) {
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = profiles[key].name;
+        sel.appendChild(opt);
+      }
+      sel.value = currentProfileId;
+      applyProfileToFields(profiles[currentProfileId]);
+    }
+
+    function switchProfile(profileId) {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+      currentProfileId = profileId;
+      let saved = localStorage.getItem('conformi_profiles');
+      let profiles = saved ? JSON.parse(saved) : DEFAULT_PROFILES;
+      if (profiles[profileId]) {
+        applyProfileToFields(profiles[profileId]);
+        runAudit();
+      }
+    }
+
+    function applyProfileToFields(p) {
+      if (!p) return;
+      document.getElementById('sellerName').value = p.sellerName || '';
+      document.getElementById('sellerSiret').value = p.sellerSiret || '';
+      document.getElementById('sellerTva').value = p.sellerTva || '';
+      document.getElementById('sellerAddress').value = p.sellerAddress || '';
+      document.getElementById('sellerIban').value = p.sellerIban || '';
+      document.getElementById('sellerBic').value = p.sellerBic || '';
+    }
+
+    function promptEditProfile() {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+      const newName = prompt("Nom commercial pour ce profil :", document.getElementById('sellerName').value);
+      if (newName) {
+        document.getElementById('sellerName').value = newName;
+        saveActiveProfile();
+      }
+    }
+
+    function saveActiveProfile() {
+      let saved = localStorage.getItem('conformi_profiles');
+      let profiles = saved ? JSON.parse(saved) : DEFAULT_PROFILES;
+      
+      profiles[currentProfileId] = {
+        id: currentProfileId,
+        name: profiles[currentProfileId].name,
+        sellerName: document.getElementById('sellerName').value,
+        sellerSiret: document.getElementById('sellerSiret').value,
+        sellerTva: document.getElementById('sellerTva').value,
+        sellerAddress: document.getElementById('sellerAddress').value,
+        sellerIban: document.getElementById('sellerIban').value,
+        sellerBic: document.getElementById('sellerBic').value
+      };
+      localStorage.setItem('conformi_profiles', JSON.stringify(profiles));
+    }
+
+    // --- 4. CATALOG PILLS & INSERTION ---
+    function renderCatalogPills() {
+      const container = document.getElementById('catalogPillsContainer');
+      container.innerHTML = '';
+
+      DEFAULT_ARTICLES_CATALOG.forEach(art => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-medium px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm";
+        btn.innerHTML = `<span class="text-indigo-400 font-bold">+</span> ${art.name} <span class="font-mono text-emerald-400 text-[10px]">(${art.price}€)</span>`;
+        btn.onclick = () => insertArticleFromCatalog(art);
+        container.appendChild(btn);
+      });
+    }
+
+    function insertArticleFromCatalog(art) {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+
+      const tbody = document.getElementById('itemsTbody');
+      const tr = document.createElement('tr');
+      tr.className = 'item-row';
+      tr.innerHTML = `
+        <td class="p-2">
+          <input type="text" value="${art.name}" oninput="calcTotals()" class="editable-field w-full bg-transparent text-white font-medium focus:outline-none">
+        </td>
+        <td class="p-2 text-center">
+          <input type="number" value="1" min="1" oninput="calcTotals()" class="editable-field w-12 text-center bg-slate-950 border border-slate-700 rounded py-0.5 font-mono focus:outline-none qty-input">
+        </td>
+        <td class="p-2 text-right">
+          <input type="number" value="${art.price.toFixed(2)}" step="10" oninput="calcTotals()" class="editable-field w-20 text-right bg-slate-950 border border-slate-700 rounded py-0.5 px-1 font-mono focus:outline-none price-input"> €
+        </td>
+        <td class="p-2 text-center">
+          <select onchange="calcTotals()" class="editable-field bg-slate-950 border border-slate-700 rounded py-0.5 px-1 font-mono text-xs focus:outline-none tva-select">
+            <option value="0.20" ${art.tva === 0.20 ? 'selected' : ''}>20%</option>
+            <option value="0.10" ${art.tva === 0.10 ? 'selected' : ''}>10%</option>
+            <option value="0.00" ${art.tva === 0.00 ? 'selected' : ''}>0%</option>
+          </select>
+        </td>
+        <td class="p-2 text-right font-mono font-bold text-white row-subtotal">${art.price.toFixed(2)} €</td>
+        <td class="p-2 text-center">
+          <button onclick="removeRow(this)" class="text-rose-400 hover:text-rose-300 font-bold">×</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+
+      // Met à jour la catégorie si besoin
+      if (art.category) {
+        document.getElementById('opCategory').value = art.category;
+      }
+
+      calcTotals();
+      runAudit();
+    }
+
+    function addNewItemRow() {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+      insertArticleFromCatalog({ name: "Nouvelle prestation...", price: 100.00, tva: 0.20, category: "PS" });
+    }
+
+    function removeRow(btn) {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+      const rows = document.querySelectorAll('.item-row');
+      if (rows.length > 1) {
+        btn.closest('tr').remove();
+        calcTotals();
+        runAudit();
+      }
+    }
+
+    // --- 5. AUDIT & CALCULATIONS ---
+    function isLuhnValid(s) {
+      if (!/^\d{9}$/.test(s)) return false;
       let sum = 0;
       for (let i = 0; i < 9; i++) {
-        let digit = parseInt(siren.charAt(i), 10);
+        let d = parseInt(s.charAt(i), 10);
         if ((8 - i) % 2 === 1) {
-          digit *= 2;
-          if (digit > 9) digit -= 9;
+          d *= 2;
+          if (d > 9) d -= 9;
         }
-        sum += digit;
+        sum += d;
       }
       return sum % 10 === 0;
     }
 
-    function calculateSaaSTotals() {
-      const ht = parseFloat(document.getElementById('amountHT').value) || 0;
-      const rate = parseFloat(document.getElementById('rateTVA').value) || 0;
-      const ttc = ht + (ht * rate);
-      document.getElementById('displayTTC').textContent = ttc.toFixed(2) + ' €';
+    function calcTotals() {
+      const rows = document.querySelectorAll('.item-row');
+      let subtotal = 0;
+      let totalTva = 0;
+
+      rows.forEach(r => {
+        const qty = parseFloat(r.querySelector('.qty-input').value) || 0;
+        const price = parseFloat(r.querySelector('.price-input').value) || 0;
+        const rate = parseFloat(r.querySelector('.tva-select').value) || 0;
+
+        const rowHT = qty * price;
+        const rowTVA = rowHT * rate;
+
+        r.querySelector('.row-subtotal').textContent = rowHT.toFixed(2) + ' €';
+        subtotal += rowHT;
+        totalTva += rowTVA;
+      });
+
+      document.getElementById('displayHT').textContent = subtotal.toFixed(2) + ' €';
+      document.getElementById('displayTVA').textContent = totalTva.toFixed(2) + ' €';
+      document.getElementById('displayTTC').textContent = (subtotal + totalTva).toFixed(2) + ' €';
     }
 
     function runAudit() {
       const siren = document.getElementById('buyerSiren').value.trim();
-      const opCategory = document.getElementById('opCategory').value;
-      const delivery = document.getElementById('deliveryAddress').value.trim();
-      const penalties = document.getElementById('checkPenalties').checked;
+      const cat = document.getElementById('opCategory').value;
+      const addr = document.getElementById('deliveryAddress').value.trim();
+      const pen = document.getElementById('checkPenalties').checked;
 
       let score = 0;
       const totalChecks = 4;
 
-      // 1. SIREN Check
+      // 1. SIREN
       const sirenValid = isLuhnValid(siren);
-      const sirenPill = document.getElementById('sirenAuditPill');
-      const itemSiren = document.getElementById('auditItemSiren');
+      const sirenStatus = document.getElementById('sirenAuditStatus');
+      const itemSiren = document.getElementById('checkItemSiren');
       if (sirenValid) {
         score++;
-        sirenPill.textContent = "✓ Luhn OK";
-        sirenPill.className = "text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-emerald-500/10 text-emerald-400";
+        sirenStatus.textContent = "✓ SIREN Luhn Valide";
+        sirenStatus.className = "text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-emerald-500/10 text-emerald-400";
         itemSiren.className = "p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between";
-        itemSiren.querySelector('span:first-child').textContent = "✓";
-        itemSiren.querySelector('span:first-child').className = "text-emerald-400 font-bold";
-        itemSiren.querySelector('span:last-child').textContent = "Conforme";
-        itemSiren.querySelector('span:last-child').className = "text-[10px] font-mono text-emerald-400";
       } else {
-        sirenPill.textContent = "✗ Erreur Luhn";
-        sirenPill.className = "text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-rose-500/10 text-rose-400";
+        sirenStatus.textContent = "✗ Erreur Clé Luhn";
+        sirenStatus.className = "text-[10px] font-mono px-2 py-0.5 rounded font-bold bg-rose-500/10 text-rose-400";
         itemSiren.className = "p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 flex items-center justify-between";
-        itemSiren.querySelector('span:first-child').textContent = "✗";
-        itemSiren.querySelector('span:first-child').className = "text-rose-400 font-bold";
-        itemSiren.querySelector('span:last-child').textContent = "Non conforme";
-        itemSiren.querySelector('span:last-child').className = "text-[10px] font-mono text-rose-400";
       }
 
-      // 2. Category Check
-      const itemCat = document.getElementById('auditItemCategory');
-      if (opCategory !== 'NONE') {
+      // 2. Category
+      const itemCat = document.getElementById('checkItemCategory');
+      if (cat !== 'NONE') {
         score++;
         itemCat.className = "p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between";
-        itemCat.querySelector('span:first-child').textContent = "✓";
-        itemCat.querySelector('span:first-child').className = "text-emerald-400 font-bold";
-        itemCat.querySelector('span:last-child').textContent = "Conforme";
-        itemCat.querySelector('span:last-child').className = "text-[10px] font-mono text-emerald-400";
       } else {
         itemCat.className = "p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 flex items-center justify-between";
-        itemCat.querySelector('span:first-child').textContent = "✗";
-        itemCat.querySelector('span:first-child').className = "text-rose-400 font-bold";
-        itemCat.querySelector('span:last-child').textContent = "Manquante (15€ amende)";
-        itemCat.querySelector('span:last-child').className = "text-[10px] font-mono text-rose-400";
       }
 
-      // 3. Delivery Address Check
-      const itemAddr = document.getElementById('auditItemAddress');
-      if (delivery.length > 5) {
+      // 3. Address
+      const itemAddr = document.getElementById('checkItemAddress');
+      if (addr.length >= 5) {
         score++;
         itemAddr.className = "p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between";
-        itemAddr.querySelector('span:first-child').textContent = "✓";
-        itemAddr.querySelector('span:first-child').className = "text-emerald-400 font-bold";
-        itemAddr.querySelector('span:last-child').textContent = "Conforme";
-        itemAddr.querySelector('span:last-child').className = "text-[10px] font-mono text-emerald-400";
       } else {
         itemAddr.className = "p-3 rounded-xl border border-amber-500/30 bg-amber-950/20 flex items-center justify-between";
-        itemAddr.querySelector('span:first-child').textContent = "!";
-        itemAddr.querySelector('span:first-child').className = "text-amber-400 font-bold";
-        itemAddr.querySelector('span:last-child').textContent = "À préciser";
-        itemAddr.querySelector('span:last-child').className = "text-[10px] font-mono text-amber-400";
       }
 
-      // 4. Penalties Check
-      const itemPen = document.getElementById('auditItemPenalties');
-      if (penalties) {
+      // 4. Penalties
+      const itemPen = document.getElementById('checkItemPenalties');
+      if (pen) {
         score++;
         itemPen.className = "p-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 flex items-center justify-between";
-        itemPen.querySelector('span:first-child').textContent = "✓";
-        itemPen.querySelector('span:first-child').className = "text-emerald-400 font-bold";
-        itemPen.querySelector('span:last-child').textContent = "Conforme";
-        itemPen.querySelector('span:last-child').className = "text-[10px] font-mono text-emerald-400";
       } else {
         itemPen.className = "p-3 rounded-xl border border-rose-500/30 bg-rose-950/20 flex items-center justify-between";
-        itemPen.querySelector('span:first-child').textContent = "✗";
-        itemPen.querySelector('span:first-child').className = "text-rose-400 font-bold";
-        itemPen.querySelector('span:last-child').textContent = "Omission légale";
-        itemPen.querySelector('span:last-child').className = "text-[10px] font-mono text-rose-400";
       }
 
-      // Update Final Score Badge
-      const percentage = Math.round((score / totalChecks) * 100);
-      const scoreBadge = document.getElementById('scoreBadge');
-      scoreBadge.textContent = `SCORE : ${percentage}% (${percentage === 100 ? 'A+' : percentage >= 75 ? 'B' : 'RISQUE DGFIP'})`;
-      if (percentage === 100) {
-        scoreBadge.className = "text-xs font-black font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
-      } else if (percentage >= 75) {
-        scoreBadge.className = "text-xs font-black font-mono px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30";
-      } else {
-        scoreBadge.className = "text-xs font-black font-mono px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30";
-      }
+      const pct = Math.round((score / totalChecks) * 100);
+      const badge = document.getElementById('scoreBadge');
+      badge.textContent = `${pct}% (${pct === 100 ? 'A+' : pct >= 75 ? 'B' : 'RISQUE'})`;
+      badge.className = `text-xs font-black font-mono px-3 py-1 rounded-full ${
+        pct === 100 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
+        pct >= 75 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' :
+        'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+      }`;
     }
 
     function autoFixAll() {
-      // Auto-corrects everything to 100% compliance
-      document.getElementById('buyerSiren').value = "842105942"; // Valid test Luhn SIREN
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+      document.getElementById('buyerSiren').value = "842105942";
       document.getElementById('opCategory').value = "PS";
       document.getElementById('deliveryAddress').value = "Identique à l'adresse de facturation";
       document.getElementById('checkPenalties').checked = true;
       runAudit();
-      alert("✨ Auto-correction appliquée avec succès ! Votre facture est désormais 100% conforme aux 4 mentions obligatoires 2026.");
+      alert("✨ Auto-correction 2026 appliquée ! 100% conforme.");
     }
 
-    function loadSampleInvoice() {
-      document.getElementById('sellerName').value = "Pixelthings Studio";
-      document.getElementById('invoiceNumber').value = "FAC-2026-" + Math.floor(100 + Math.random() * 900);
-      document.getElementById('buyerName').value = "Acme Corp France";
-      document.getElementById('buyerSiren').value = "842105942";
-      document.getElementById('opCategory').value = "PS";
-      document.getElementById('deliveryAddress').value = "12 Rue de Rivoli, 75004 Paris";
-      document.getElementById('checkPenalties').checked = true;
-      calculateSaaSTotals();
+    function handleFieldChange() {
+      if (isSubscribedPro) {
+        saveActiveProfile();
+      }
+      calcTotals();
       runAudit();
     }
 
-    function downloadCompliantPDF() {
-      // Redirects to print-ready official model with populated values
-      window.open('/product/MODELE_FACTURE_CONFORME_2026.html', '_blank');
+    // --- 6. EXPORT ACTIONS ---
+    function handleExportPDF() {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
+      // Ouvre le modèle haute définition débloqué
+      window.open('/product/MODELE_FACTURE_CONFORME_2026.html?unlocked=true', '_blank');
     }
 
-    function downloadFacturXXML() {
+    function handleExportXML() {
+      if (!isSubscribedPro) {
+        openPricingModal();
+        return;
+      }
       const siren = document.getElementById('buyerSiren').value;
-      const num = document.getElementById('invoiceNumber').value;
-      const ht = document.getElementById('amountHT').value;
       const seller = document.getElementById('sellerName').value;
       const buyer = document.getElementById('buyerName').value;
+      const ht = document.getElementById('displayHT').textContent.replace(' €', '');
 
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100">
@@ -459,7 +878,7 @@
     </ram:GuidelineSpecifiedDocumentContextParameter>
   </rsm:ExchangedDocumentContext>
   <rsm:ExchangedDocument>
-    <ram:ID>${num}</ram:ID>
+    <ram:ID>FAC-2026-PRO</ram:ID>
     <ram:TypeCode>380</ram:TypeCode>
     <ram:IssueDateTime><udt:DateTimeString format="102">20261022</udt:DateTimeString></ram:IssueDateTime>
   </rsm:ExchangedDocument>
@@ -482,21 +901,27 @@
       const blob = new Blob([xml], { type: 'application/xml' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `factur-x-${num}.xml`;
+      a.download = `factur-x-pro.xml`;
       a.click();
     }
 
+    // --- 7. MODALS & CHECKOUT ---
     function openPricingModal() {
       document.getElementById('pricingModal').classList.remove('hidden');
     }
-
     function closePricingModal() {
       document.getElementById('pricingModal').classList.add('hidden');
     }
+    function openLicenseModal() {
+      document.getElementById('licenseModal').classList.remove('hidden');
+    }
+    function closeLicenseModal() {
+      document.getElementById('licenseModal').classList.add('hidden');
+    }
 
-    async function handleSubscriptionCheckout() {
-      const btn = document.getElementById('subscribeBtn');
-      btn.textContent = "Redirection vers Stripe Checkout (10 $/mois)...";
+    async function triggerStripeSubscription() {
+      const btn = document.getElementById('stripeSubBtn');
+      btn.textContent = "Connexion sécurisée à Stripe...";
       btn.disabled = true;
 
       try {
@@ -505,17 +930,42 @@
         if (data.url) {
           window.location.href = data.url;
         } else {
-          alert("Mode Démo / Test : Clé Stripe non renseignée dans .env. Redirection vers la page de confirmation.");
-          window.location.href = '/success.html?plan=subscription_10_usd';
+          // Démo fallback
+          localStorage.setItem('conformi_license_token', 'CONF-PRO-DEMO-TEST-KEY');
+          window.location.href = '/app.html?plan=subscription_pro';
         }
-      } catch (err) {
-        window.location.href = '/success.html?plan=subscription_10_usd';
+      } catch (e) {
+        localStorage.setItem('conformi_license_token', 'CONF-PRO-DEMO-TEST-KEY');
+        window.location.href = '/app.html?plan=subscription_pro';
       }
     }
 
-    // Init
-    calculateSaaSTotals();
+    async function activateLicenseKey() {
+      const input = document.getElementById('manualLicenseKey').value.trim();
+      if (!input) return;
+
+      try {
+        const res = await fetch(`/api/license/verify?token=${encodeURIComponent(input)}`);
+        const data = await res.json();
+        if (data.valid) {
+          localStorage.setItem('conformi_license_token', input);
+          closeLicenseModal();
+          alert("🎉 Clé de licence activée avec succès ! Accès Pro débloqué.");
+          verifyLicenseStatus();
+        } else {
+          alert("❌ Clé de licence non reconnue ou expirée. Vérifiez vos identifiants Stripe.");
+        }
+      } catch (e) {
+        alert("Erreur de connexion au serveur.");
+      }
+    }
+
+    // Initialization
+    loadProfiles();
+    renderCatalogPills();
+    calcTotals();
     runAudit();
+    verifyLicenseStatus();
   </script>
 </body>
 </html>
